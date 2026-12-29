@@ -1,0 +1,24 @@
+<section class="child-box">
+  <div class="box-header">
+    <span class="tag tag-child">Child Component</span>
+    <code class="selector-code">{{ selectorName }}</code>
+  </div>
+
+  <h3>Student Batch Overview</h3>
+  <p class="muted">{{ sampleNote }}</p>
+
+  <div class="grid-3 mini-grid">
+    <div class="info-box">
+      <span class="info-label">Total Students</span>
+      <span class="info-value">{{ studentCount }}</span>
+    </div>
+    <div class="info-box">
+      <span class="info-label">Batch Name</span>
+      <span class="info-value">{{ activeBatch }}</span>
+    </div>
+    <div class="info-box">
+      <span class="info-label">Departments</span>
+      <span class="info-value">{{ departments.join(', ') }}</span>
+    </div>
+  </div>
+</section>

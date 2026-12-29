@@ -1,0 +1,22 @@
+<section class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+    <h2>{{ welcomeHeading }}</h2>
+    <span class="badge badge-distinction">HomeComponent</span>
+  </div>
+  <p class="muted" style="margin-bottom: 1rem;">{{ summary }}</p>
+
+  <div class="grid-3">
+    <div class="info-box">
+      <span class="info-label">Enrolled Students</span>
+      <span class="info-value">{{ totalEnrolled }}</span>
+    </div>
+    <div class="info-box">
+      <span class="info-label">Departments</span>
+      <span class="info-value">{{ activeDepartments }}</span>
+    </div>
+    <div class="info-box">
+      <span class="info-label">Academic Term</span>
+      <span class="info-value">{{ academicTerm }}</span>
+    </div>
+  </div>
+</section>

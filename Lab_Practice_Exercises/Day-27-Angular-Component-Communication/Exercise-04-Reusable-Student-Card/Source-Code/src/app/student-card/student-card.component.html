@@ -1,0 +1,39 @@
+<article class="student-card" [class.selected]="isSelected" (click)="selectCard()">
+  <div class="card-top">
+    <div class="avatar-circle">{{ initials }}</div>
+    <div class="card-meta">
+      <h3>{{ student.name }}</h3>
+      <span class="roll">{{ student.rollNumber }} &bull; {{ student.department }}</span>
+    </div>
+    @if (isSelected) {
+      <span class="selected-pill">Selected</span>
+    }
+  </div>
+
+  <div class="card-body">
+    <div class="metric-row">
+      <span class="muted">Marks</span>
+      <strong>{{ student.marks }} / 100</strong>
+    </div>
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="student.marks"
+        [style.background-color]="student.marks >= 85 ? '#1d4ed8' : student.marks >= 40 ? '#16a34a' : '#dc2626'">
+      </div>
+    </div>
+    <div class="metric-row bottom-row">
+      <span [class]="gradeClass">{{ gradeLabel }}</span>
+      <span class="muted">Sem {{ student.semester }}</span>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="btn"
+    [class.btn-primary]="isSelected"
+    [class.btn-outline]="!isSelected"
+    (click)="selectCard(); $event.stopPropagation()">
+    {{ isSelected ? 'Currently Selected' : 'Select Student' }}
+  </button>
+</article>

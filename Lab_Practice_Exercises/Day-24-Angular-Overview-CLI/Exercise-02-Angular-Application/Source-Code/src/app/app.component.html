@@ -1,0 +1,58 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ portalTitle }}</h1>
+        <p>{{ subtitle }}</p>
+      </div>
+      <span class="header-badge">Angular {{ angularVersion }}</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Angular Application Created Successfully</h2>
+      <p class="muted">
+        This standalone Angular 19 starter project demonstrates the modern CLI workflow using
+        <code>&#64;angular/build:application</code> with zero NgModule boilerplate.
+      </p>
+
+      <div class="grid-4" style="margin-top: 1rem;">
+        <div class="info-box">
+          <span class="info-label">Framework</span>
+          <span class="info-value">Angular {{ angularVersion }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">TypeScript</span>
+          <span class="info-value">{{ typescriptVersion }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">Node.js</span>
+          <span class="info-value">v{{ nodeVersion }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">Status</span>
+          <span class="info-value" style="color: #15803d;">{{ buildStatus }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Project Architecture Snapshot</h2>
+      <dl class="detail-list">
+        @for (item of highlights; track item.label) {
+          <dt>{{ item.label }}</dt>
+          <dd>{{ item.value }}</dd>
+        }
+      </dl>
+      <div class="info-box" style="margin-top: 1rem;">
+        <span class="info-label">Start Development Server</span>
+        <span class="info-value"><code>{{ cliCommand }}</code> → http://localhost:4200</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 24 · Student Management System (Angular 19)
+  </footer>
+</div>

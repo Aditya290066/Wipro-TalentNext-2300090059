@@ -1,0 +1,41 @@
+{
+  "info": {
+    "name": "Day 32 - Angular Material Student Management API",
+    "description": "Full CRUD + Search endpoints for Day 32 Student Management Mini-Project (wipro_day32_student). Override baseUrl if running on port 8153.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "studentId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Get All Students", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/students" } },
+    { "name": "Search Students", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/students/search?keyword=science" } },
+    { "name": "Get Student By ID", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/students/{{studentId}}" } },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tanvi Deshmukh\",\n  \"email\": \"tanvi.deshmukh@campus.edu\",\n  \"phone\": \"9812345678\",\n  \"department\": \"Computer Science\",\n  \"marks\": 90.5,\n  \"status\": \"Active\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tanvi Deshmukh\",\n  \"email\": \"tanvi.deshmukh@campus.edu\",\n  \"phone\": \"9812345678\",\n  \"department\": \"Data Science\",\n  \"marks\": 93.0,\n  \"status\": \"Active\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    },
+    { "name": "Delete Student", "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/students/{{studentId}}" } }
+  ]
+}

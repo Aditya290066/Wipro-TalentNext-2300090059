@@ -1,0 +1,39 @@
+// ============================================================================
+// AFTER (Fixed & Verified in Exercise 05 `student-service`)
+// Real files:
+//   - student-service/src/main/java/com/wipro/day13/student/service/StudentService.java
+//   - student-service/src/main/java/com/wipro/day13/student/exception/DuplicateStudentException.java
+//   - student-service/src/main/java/com/wipro/day13/student/exception/GlobalExceptionHandler.java
+// ============================================================================
+
+// 1. Proactive normalization + duplicate check in StudentService.register():
+@Transactional
+public StudentResponse register(StudentRequest request) {
+    String normalizedEmail = request.email().trim().toLowerCase();
+    if (studentRepository.existsByEmailIgnoreCase(normalizedEmail)) {
+        throw new DuplicateStudentException("Student already registered with email: " + normalizedEmail);
+    }
+    Student entity = new Student(null,
+            request.name().trim(),
+            normalizedEmail,
+            request.department().trim(),
+            request.semester());
+    Student saved = studentRepository.save(entity);
+    log.info("Registered student id={} email={}", saved.getId(), saved.getEmail());
+    studentEventProducer.publish(new StudentEvent(
+            saved.getId(), saved.getName(), saved.getEmail(), "STUDENT_CREATED"));
+    return toResponse(saved);
+}
+
+// 2. Centralized @RestControllerAdvice mapping both business & race-condition DB errors to 409 Conflict:
+@ExceptionHandler(DuplicateStudentException.class)
+public ResponseEntity<ApiErrorResponse> handleDuplicate(DuplicateStudentException ex, HttpServletRequest request) {
+    return build(HttpStatus.CONFLICT, ex.getMessage(), request.getRequestURI(), Map.of());
+}
+
+@ExceptionHandler(DataIntegrityViolationException.class)
+public ResponseEntity<ApiErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex, HttpServletRequest request) {
+    log.warn("Database integrity violation on {}: {}", request.getRequestURI(), ex.getMostSpecificCause().getMessage());
+    return build(HttpStatus.CONFLICT, "Duplicate or invalid data violates database constraint",
+            request.getRequestURI(), Map.of());
+}

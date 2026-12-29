@@ -1,0 +1,112 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — Console + Safe On-Screen Hook Tracker</p>
+      </div>
+      <span class="header-badge">Day 28 &bull; Ex 01</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Control Lifecycle Events</h2>
+      <p class="muted">
+        Open your browser Developer Console (<code>Cmd + Option + I</code> on macOS) to observe
+        immediate <code>console.log()</code> calls in exact order. Every hook also writes to a
+        non-bound buffer so <code>*Checked</code> hooks never cause
+        <code>ExpressionChangedAfterItHasBeenCheckedError</code>.
+      </p>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" (click)="toggleMount()">
+          {{ isMounted ? 'Destroy Child (ngOnDestroy)' : 'Mount Child (Create)' }}
+        </button>
+        <button type="button" class="btn btn-outline" (click)="switchStudent()" [disabled]="!isMounted">
+          Switch Student Input
+        </button>
+        <button type="button" class="btn btn-outline" (click)="increaseMarks()" [disabled]="!isMounted">
+          +5 Marks Input
+        </button>
+        <button type="button" class="btn btn-outline" (click)="triggerCheck()">
+          Trigger Change Detection
+        </button>
+        <button type="button" class="btn btn-outline" (click)="refreshLog()">
+          Refresh On-Screen Log
+        </button>
+        <button type="button" class="btn btn-danger" (click)="clearLogs()">
+          Clear Log
+        </button>
+      </div>
+
+      @if (isMounted) {
+        <app-lifecycle-demo
+          [studentName]="studentName"
+          [marks]="marks"
+          [logSink]="recordHook">
+          <p>
+            Batch Notice: Projected content for <strong>{{ studentName }}</strong>
+            to trigger <code>ngAfterContentInit</code> &amp; <code>ngAfterContentChecked</code>.
+          </p>
+        </app-lifecycle-demo>
+      } @else {
+        <div class="empty-state">
+          <code>LifecycleDemoComponent</code> has been destroyed. Click
+          <strong>Mount Child (Create)</strong> to recreate it and watch the creation hooks again.
+        </div>
+      }
+    </section>
+
+    <section class="card">
+      <div class="log-head">
+        <h2>On-Screen Lifecycle Log Snapshot</h2>
+        <span class="badge badge-info">Entries shown: {{ visibleLogs.length }}</span>
+      </div>
+
+      @if (visibleLogs.length === 0) {
+        <div class="empty-state">
+          Click <strong>Refresh On-Screen Log</strong> (or trigger any action above) to view the
+          captured hook sequence.
+        </div>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Time</th>
+                <th>Hook</th>
+                <th>Phase</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (entry of visibleLogs; track entry.seq) {
+                <tr>
+                  <td>{{ entry.seq }}</td>
+                  <td>{{ entry.time }}</td>
+                  <td><code>{{ entry.hook }}</code></td>
+                  <td>
+                    <span
+                      class="badge"
+                      [class.badge-distinction]="entry.phase === 'Creation'"
+                      [class.badge-warning]="entry.phase === 'Change Detection'"
+                      [class.badge-fail]="entry.phase === 'Destruction'">
+                      {{ entry.phase }}
+                    </span>
+                  </td>
+                  <td>{{ entry.message }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 28 Exercise 01 &bull; Angular 19
+  </footer>
+</div>

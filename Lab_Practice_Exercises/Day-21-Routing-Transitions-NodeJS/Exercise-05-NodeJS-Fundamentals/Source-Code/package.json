@@ -1,0 +1,14 @@
+{
+  "name": "day21-ex05-nodejs-fundamentals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js fundamentals: modules, npm, buffers, streams, and async file system",
+  "scripts": {
+    "modules": "node 01-modules/app.js",
+    "npm-demo": "node 02-npm-demo/index.js",
+    "buffers": "node 03-buffers.js",
+    "streams": "node 04-streams.js",
+    "fs": "node 05-file-system.js",
+    "run:all": "npm run modules && npm run npm-demo && npm run buffers && npm run streams && npm run fs"
+  }
+}

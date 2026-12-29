@@ -1,0 +1,22 @@
+.hierarchy-banner {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.hierarchy-banner code {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.concept-list {
+  padding-left: 1.25rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}

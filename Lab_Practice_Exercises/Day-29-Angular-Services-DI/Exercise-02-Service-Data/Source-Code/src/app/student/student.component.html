@@ -1,0 +1,54 @@
+<section class="card">
+  <div class="top-row">
+    <div>
+      <h2><code>StudentComponent</code> (View Layer Only)</h2>
+      <p class="muted">
+        Fetches filtered rows from <code>StudentService</code> instead of storing hardcoded data.
+      </p>
+    </div>
+    <span class="badge badge-distinction">Showing: {{ students.length }}</span>
+  </div>
+
+  <div class="btn-row">
+    @for (dept of departments; track dept) {
+      <button
+        type="button"
+        class="btn btn-outline"
+        [class.active]="selectedDepartment === dept"
+        (click)="filterByDepartment(dept)">
+        {{ dept }}
+      </button>
+    }
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Semester</th>
+          <th>Marks</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students; track student.studentId) {
+          <tr>
+            <td><strong>{{ student.rollNumber }}</strong></td>
+            <td>{{ student.name }}</td>
+            <td><span class="badge badge-info">{{ student.department }}</span></td>
+            <td>Sem {{ student.semester }}</td>
+            <td>{{ student.marks }}</td>
+            <td>
+              <span class="badge" [class.badge-pass]="student.marks >= 40" [class.badge-fail]="student.marks < 40">
+                {{ student.marks >= 40 ? 'Pass' : 'Fail' }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

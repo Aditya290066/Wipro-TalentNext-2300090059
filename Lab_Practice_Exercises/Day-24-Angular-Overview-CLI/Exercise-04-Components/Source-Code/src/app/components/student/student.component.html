@@ -1,0 +1,21 @@
+<section class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+    <h2>Featured Student Record</h2>
+    <span class="badge badge-pass">StudentComponent</span>
+  </div>
+
+  <dl class="detail-list">
+    <dt>Student ID</dt>
+    <dd>{{ student.id }}</dd>
+    <dt>Full Name</dt>
+    <dd>{{ student.name }}</dd>
+    <dt>Department</dt>
+    <dd>{{ student.department }}</dd>
+    <dt>Email</dt>
+    <dd>{{ student.email }}</dd>
+    <dt>Semester</dt>
+    <dd>Semester {{ student.semester }}</dd>
+    <dt>Marks</dt>
+    <dd>{{ student.marks }} / 100</dd>
+  </dl>
+</section>

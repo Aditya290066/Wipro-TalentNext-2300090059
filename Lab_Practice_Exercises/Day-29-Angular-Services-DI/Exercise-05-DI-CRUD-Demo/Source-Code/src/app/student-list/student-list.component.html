@@ -1,0 +1,79 @@
+<section class="card list-card">
+  <div class="list-head">
+    <div>
+      <h2>Student Directory</h2>
+      <span class="muted">DI: <code>{{ studentService.instanceId }}</code></span>
+    </div>
+    <span class="badge badge-distinction">Showing {{ filteredStudents.length }}</span>
+  </div>
+
+  <div class="filter-bar">
+    <div class="btn-row filter-btns">
+      @for (dept of departments; track dept) {
+        <button
+          type="button"
+          class="btn btn-outline"
+          [class.active]="selectedDepartment === dept"
+          (click)="selectedDepartment = dept">
+          {{ dept }}
+        </button>
+      }
+    </div>
+    <input
+      type="text"
+      class="form-control search-box"
+      [(ngModel)]="searchQuery"
+      placeholder="Search name, roll no, or email..." />
+  </div>
+
+  @if (filteredStudents.length === 0) {
+    <div class="empty-state">
+      No students match your current filter.
+      <div class="btn-row center-btn">
+        <button type="button" class="btn btn-outline" (click)="clearFilters()">Clear Filters</button>
+      </div>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Dept</th>
+            <th>Sem</th>
+            <th>Marks</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of filteredStudents; track student.studentId) {
+            <tr>
+              <td><strong>{{ student.rollNumber }}</strong></td>
+              <td>{{ student.name }}</td>
+              <td><span class="badge badge-info">{{ student.department }}</span></td>
+              <td>{{ student.semester }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [class.badge-distinction]="student.marks >= 85"
+                  [class.badge-pass]="student.marks >= 40 && student.marks < 85"
+                  [class.badge-fail]="student.marks < 40">
+                  {{ student.marks }}%
+                </span>
+              </td>
+              <td>{{ student.email }}</td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="btn btn-outline" (click)="requestEdit(student)">Edit</button>
+                  <button type="button" class="btn btn-danger" (click)="deleteStudent(student)">Delete</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

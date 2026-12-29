@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Day 10 - Spring Cloud Gateway Access",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Unified API Gateway calls on port 8080 (override to 8140 if Jenkins occupies 8080)."
+  },
+  "variable": [
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Students via Gateway",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Get All Courses via Gateway",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/api/courses"
+      }
+    },
+    {
+      "name": "Get All Marks via Gateway",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/api/marks"
+      }
+    },
+    {
+      "name": "Get Student 1 via RewritePath (/gateway/students/1)",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/gateway/students/1"
+      }
+    },
+    {
+      "name": "Get Courses via Discovery Locator (/course-service/api/courses)",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/course-service/api/courses"
+      }
+    },
+    {
+      "name": "Create Student via Gateway",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Kavya Reddy\",\n  \"email\": \"kavya.reddy@wipro.edu\",\n  \"department\": \"Computer Science\",\n  \"semester\": 6\n}"
+        },
+        "url": "{{gatewayUrl}}/api/students"
+      }
+    }
+  ]
+}

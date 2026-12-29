@@ -1,0 +1,34 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — Nested Standalone Component Hierarchy</p>
+      </div>
+      <span class="header-badge">Day 27 &bull; Ex 01</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card root-shell">
+      <div class="hierarchy-banner">
+        <strong>Component Tree:</strong>
+        <code>&lt;app-root&gt;</code> &rarr; <code>&lt;app-parent&gt;</code> &rarr; <code>&lt;app-child&gt;</code>
+      </div>
+      <app-parent></app-parent>
+    </section>
+
+    <section class="card">
+      <h2>How Nesting Works in Angular 19</h2>
+      <ul class="concept-list">
+        <li><strong>AppComponent</strong> (root) imports and renders <code>ParentComponent</code>.</li>
+        <li><strong>ParentComponent</strong> imports and renders <code>ChildComponent</code> inside its template.</li>
+        <li>Each component owns its own TypeScript logic, HTML template, and scoped CSS file.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 27 Exercise 01 &bull; Angular 19
+  </footer>
+</div>

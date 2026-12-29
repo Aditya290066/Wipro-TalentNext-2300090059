@@ -1,0 +1,124 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 25 · Exercise 06 — Complete Student Profile (All 4 Binding Types)</p>
+      </div>
+      <span class="header-badge">All Data Bindings</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2">
+      <!-- Profile View (Interpolation + Property Binding + Event Binding) -->
+      <section class="card">
+        <div class="profile-header">
+          <img
+            class="avatar"
+            [src]="avatarUrl"
+            [alt]="'Avatar of ' + studentName"
+            [title]="studentName + ' — ' + department"
+          />
+          <div>
+            <h2>{{ studentName }}</h2>
+            <p class="muted">ID #{{ studentId }} · {{ department }} · Sem {{ semester }}</p>
+            <span class="badge" [class.badge-pass]="isPassed" [class.badge-fail]="!isPassed" style="margin-top: 0.35rem;">
+              {{ isPassed ? 'PASS' : 'FAIL' }} · Grade {{ grade }}
+            </span>
+          </div>
+        </div>
+
+        <dl class="detail-list">
+          <dt>Email</dt>
+          <dd>{{ email }}</dd>
+          <dt>Marks</dt>
+          <dd [class.pass]="isPassed" [class.fail]="!isPassed">{{ marks }} / 100</dd>
+          <dt>Saved Updates</dt>
+          <dd>{{ savedCount }}</dd>
+          <dt>Last Updated</dt>
+          <dd>{{ lastUpdated }}</dd>
+        </dl>
+
+        <div class="progress-track" style="margin-top: 1rem;">
+          <div
+            class="progress-fill"
+            [style.width.%]="marks"
+            [style.background-color]="marks >= 75 ? '#1d4ed8' : marks >= 40 ? '#15803d' : '#b91c1c'"
+          ></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" (click)="toggleEditMode()">
+            {{ editMode ? 'Close Editor' : 'Edit Profile' }}
+          </button>
+          <button class="btn btn-outline" (click)="adjustMarks(5)">+5 Marks</button>
+          <button class="btn btn-outline" (click)="adjustMarks(-5)">-5 Marks</button>
+          <button class="btn btn-danger" (click)="resetProfile()">Reset</button>
+        </div>
+      </section>
+
+      <!-- Editor Panel (Two-Way Binding + Event Binding + Property Binding) -->
+      <section class="card">
+        <h2>Profile Editor</h2>
+        <p class="muted" style="margin-bottom: 0.85rem;">
+          Click <strong>Edit Profile</strong> to unlock the form. Changes sync live via <code>[(ngModel)]</code>.
+        </p>
+
+        <div class="form-group">
+          <label for="p-name">Full Name</label>
+          <input id="p-name" class="form-control" type="text" [(ngModel)]="studentName" [disabled]="!editMode" />
+        </div>
+
+        <div class="form-group">
+          <label for="p-dept">Department</label>
+          <select id="p-dept" class="form-control" [(ngModel)]="department" [disabled]="!editMode">
+            @for (dept of departments; track dept) {
+              <option [value]="dept">{{ dept }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="p-email">Email</label>
+          <input id="p-email" class="form-control" type="email" [(ngModel)]="email" [disabled]="!editMode" />
+        </div>
+
+        <div class="form-group">
+          <label for="p-marks">Marks (0–100)</label>
+          <input id="p-marks" class="form-control" type="number" min="0" max="100" [(ngModel)]="marks" [disabled]="!editMode" />
+        </div>
+
+        <button class="btn btn-primary" (click)="saveProfile()" [disabled]="!editMode">
+          Save Changes
+        </button>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Binding Techniques Used in This App</h2>
+      <div class="grid-4">
+        <div class="info-box">
+          <span class="info-label">1. Interpolation</span>
+          <span class="info-value"><code>{{ '{{ studentName }}' }}</code></span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">2. Property Binding</span>
+          <span class="info-value"><code>[src]</code>, <code>[disabled]</code></span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">3. Event Binding</span>
+          <span class="info-value"><code>(click)</code> handlers</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">4. Two-Way Binding</span>
+          <span class="info-value"><code>[(ngModel)]</code></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 25 · Complete Student Profile
+  </footer>
+</div>

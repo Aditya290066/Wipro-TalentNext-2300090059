@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "Day 11 - Resilience4J Circuit Breaker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Demonstrates CLOSED -> OPEN -> HALF_OPEN -> CLOSED transitions on courseServiceCB."
+  },
+  "variable": [
+    {
+      "key": "studentUrl",
+      "value": "http://localhost:8081"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Get All Students",
+      "request": {
+        "method": "GET",
+        "url": "{{studentUrl}}/api/students"
+      }
+    },
+    {
+      "name": "2. Get Student 1 + Course (Live or Fallback)",
+      "request": {
+        "method": "GET",
+        "url": "{{studentUrl}}/api/students/1/course"
+      }
+    },
+    {
+      "name": "3. Actuator Health (with CircuitBreaker details)",
+      "request": {
+        "method": "GET",
+        "url": "{{studentUrl}}/actuator/health"
+      }
+    },
+    {
+      "name": "4. Actuator Circuit Breakers State",
+      "request": {
+        "method": "GET",
+        "url": "{{studentUrl}}/actuator/circuitbreakers"
+      }
+    },
+    {
+      "name": "5. Actuator Circuit Breaker Events",
+      "request": {
+        "method": "GET",
+        "url": "{{studentUrl}}/actuator/circuitbreakerevents"
+      }
+    }
+  ]
+}

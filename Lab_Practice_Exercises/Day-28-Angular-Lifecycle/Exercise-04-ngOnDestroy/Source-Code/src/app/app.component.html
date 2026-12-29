@@ -1,0 +1,70 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — Clearing Intervals &amp; Preventing Memory Leaks</p>
+      </div>
+      <span class="header-badge">Day 28 &bull; Ex 04</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="top-row">
+        <div>
+          <h2>Mount / Destroy Child Component</h2>
+          <p class="muted">
+            Current State:
+            <span class="badge" [class.badge-pass]="isTimerMounted" [class.badge-fail]="!isTimerMounted">
+              {{ isTimerMounted ? 'Mounted' : 'Destroyed' }}
+            </span>
+          </p>
+        </div>
+        <div class="btn-row">
+          <button
+            type="button"
+            class="btn"
+            [class.btn-danger]="isTimerMounted"
+            [class.btn-primary]="!isTimerMounted"
+            (click)="toggleTimer()">
+            {{ isTimerMounted ? 'Destroy Timer Component' : 'Mount Timer Component' }}
+          </button>
+        </div>
+      </div>
+
+      @if (isTimerMounted) {
+        <app-session-timer (lifecycleEvent)="onLifecycleEvent($event)"></app-session-timer>
+      } @else {
+        <div class="empty-state">
+          <code>SessionTimerComponent</code> was removed from the DOM.
+          Its <code>ngOnDestroy()</code> hook cleared the active interval cleanly.
+        </div>
+      }
+    </section>
+
+    <section class="card">
+      <div class="top-row">
+        <h2>Cleanup Event Log</h2>
+        <button type="button" class="btn btn-outline" (click)="clearLogs()">Clear Log</button>
+      </div>
+
+      @if (logs.length === 0) {
+        <div class="empty-state">Toggle the timer component to inspect mount and destroy events.</div>
+      } @else {
+        <ul class="log-list">
+          @for (entry of logs; track entry.id) {
+            <li>
+              <span class="muted">[{{ entry.time }}]</span>
+              <span>{{ entry.message }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 28 Exercise 04 &bull; Angular 19
+  </footer>
+</div>

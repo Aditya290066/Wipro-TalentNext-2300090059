@@ -1,0 +1,79 @@
+### Day 13 — Executable REST API Test Cases (VS Code REST Client / IntelliJ HTTP Client)
+### Default Gateway URL: http://localhost:8080 (override @baseUrl to http://localhost:8160 for isolated live tests)
+
+@baseUrl = http://localhost:8080
+
+### TC-01: List all students (Expected: 200 OK)
+GET {{baseUrl}}/api/students
+Accept: application/json
+
+### TC-02: Get Student 1 Combined Details via OpenFeign + Resilience4J (Expected: 200 OK)
+GET {{baseUrl}}/api/students/1/details
+Accept: application/json
+
+### TC-03: Register valid student (Expected: 201 Created — clean up afterwards if re-running)
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "name": "Kiran Patel",
+  "email": "kiran.patel@wipro.edu",
+  "department": "Information Tech",
+  "semester": 4
+}
+
+### TC-04: Boundary/Negative — Invalid semester > 8 (Expected: 400 Bad Request)
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "name": "Bad Semester",
+  "email": "bad.sem@wipro.edu",
+  "department": "Computer Science",
+  "semester": 9
+}
+
+### TC-05: Negative — Missing name and invalid email (Expected: 400 Bad Request)
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email",
+  "department": "Computer Science",
+  "semester": 4
+}
+
+### TC-06: Duplicate — Case-insensitive existing email (Expected: 409 Conflict)
+POST {{baseUrl}}/api/students
+Content-Type: application/json
+
+{
+  "name": "Duplicate Aarav",
+  "email": "AARAV.SHARMA@WIPRO.EDU",
+  "department": "Computer Science",
+  "semester": 6
+}
+
+### TC-07: Negative — Non-existent student ID (Expected: 404 Not Found)
+GET {{baseUrl}}/api/students/9999
+Accept: application/json
+
+### TC-10: List all courses (Expected: 200 OK)
+GET {{baseUrl}}/api/courses
+Accept: application/json
+
+### TC-14: List marks for student 1 (Expected: 200 OK)
+GET {{baseUrl}}/api/marks/student/1
+Accept: application/json
+
+### TC-16: Negative — Invalid marks score > 100 (Expected: 400 Bad Request)
+POST {{baseUrl}}/api/marks
+Content-Type: application/json
+
+{
+  "studentId": 1,
+  "courseId": 1,
+  "score": 105,
+  "examType": "FINAL"
+}

@@ -1,0 +1,36 @@
+# Frontend Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Maven / Java Build
+target/
+**/target/
+*.jar
+*.war
+*.class
+*.log
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.jks
+!*.example
+
+# Runtime Storage
+data/
+resumes/
+uploads/
+logs/
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+coverage/

@@ -1,0 +1,10 @@
+{
+  "name": "day21-ex06-json-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js JSON REST API server using built-in http and fs modules",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,63 @@
+<section class="hero card">
+  <h1>Student Management Portal</h1>
+  <p class="subtitle">
+    Demonstrating Angular 19 Routing (<code>/home</code>, <code>/students</code>, <code>/students/:id</code>,
+    <code>/add-student</code>) connected live to Spring Boot 3.4.5 &amp; MySQL.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" routerLink="/students">View All Students</a>
+    <a class="btn btn-secondary" routerLink="/add-student">Add New Student</a>
+  </div>
+</section>
+
+<div *ngIf="loading" class="loading-box card" style="margin-top: 1rem;">
+  <span class="spinner"></span>
+  <span>Connecting to backend API and loading live summary...</span>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-error" style="margin-top: 1rem;">
+  <strong>API Connection Error:</strong> {{ errorMessage }}
+  <div style="margin-top: 0.5rem;">
+    <button type="button" class="btn btn-secondary btn-sm" (click)="loadSummary()">Retry</button>
+  </div>
+</div>
+
+<div *ngIf="!loading && !errorMessage" class="stats-grid">
+  <div class="card stat-card">
+    <span class="stat-label">Total Students</span>
+    <span class="stat-value">{{ totalStudents }}</span>
+    <span class="stat-note">Live count from MySQL</span>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-label">Average Marks</span>
+    <span class="stat-value">{{ averageMarks }}%</span>
+    <span class="stat-note">Across all departments</span>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-label">Departments</span>
+    <span class="stat-value">{{ departmentCount }}</span>
+    <span class="stat-note">Active academic streams</span>
+  </div>
+</div>
+
+<section class="card" style="margin-top: 1rem;">
+  <h2 style="margin-top: 0; font-size: 1.15rem;">Application Route Map</h2>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Route Path</th>
+          <th>Component</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>/home</code></td><td><code>HomeComponent</code></td><td>Landing overview with live MySQL metrics</td></tr>
+        <tr><td><code>/students</code></td><td><code>StudentListComponent</code></td><td>Lists all students from REST API with View &amp; Delete</td></tr>
+        <tr><td><code>/students/:id</code></td><td><code>StudentDetailComponent</code></td><td>Dynamic route parameter view using <code>ActivatedRoute.paramMap</code></td></tr>
+        <tr><td><code>/add-student</code></td><td><code>AddStudentComponent</code></td><td>POST new student to MySQL, then redirect to <code>/students</code></td></tr>
+        <tr><td><code>**</code></td><td><code>NotFoundComponent</code></td><td>Wildcard fallback for invalid URLs</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

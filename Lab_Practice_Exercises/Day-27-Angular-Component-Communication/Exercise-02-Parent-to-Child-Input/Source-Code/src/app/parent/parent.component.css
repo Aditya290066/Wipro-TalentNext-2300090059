@@ -1,0 +1,17 @@
+.parent-card {
+  background: #eff6ff;
+  border: 2px solid #2563eb;
+  border-radius: 10px;
+  padding: 1.3rem 1.4rem;
+}
+
+.tag-parent {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}

@@ -1,0 +1,189 @@
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <h1>Day 31 · Angular Forms &amp; MySQL Integration</h1>
+      <p class="subtitle">Template-Driven &amp; Reactive Registration Forms connected to <code>{{ apiUrl }}</code></p>
+    </div>
+    <button type="button" class="btn btn-secondary" (click)="loadStudents()" [disabled]="loading">Refresh Table</button>
+  </div>
+</header>
+
+<main class="container">
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <strong>Error:</strong> {{ errorMessage }}
+  </div>
+
+  <div class="layout">
+    <section class="card">
+      <div class="tabs">
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeTab === 'template-driven'"
+          (click)="switchTab('template-driven')"
+        >
+          Template-Driven Form
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="activeTab === 'reactive'"
+          (click)="switchTab('reactive')"
+        >
+          Reactive Form
+        </button>
+      </div>
+
+      <!-- Template-Driven Form -->
+      <form *ngIf="activeTab === 'template-driven'" #tdForm="ngForm" (ngSubmit)="submitTemplateDriven(tdForm)" novalidate>
+        <div class="form-group">
+          <label for="td-name">Full Name *</label>
+          <input id="td-name" name="name" type="text" class="form-control" [(ngModel)]="tdModel.name" #tdName="ngModel" required minlength="3" placeholder="e.g. Neha Kapoor" />
+          <div class="error" *ngIf="tdName.invalid && (tdName.touched || tdName.dirty)">
+            <span *ngIf="tdName.errors?.['required']">Full name is required.</span>
+            <span *ngIf="tdName.errors?.['minlength']">Name must be at least 3 characters.</span>
+          </div>
+          <div class="error" *ngIf="serverFieldErrors['name']">{{ serverFieldErrors['name'] }}</div>
+        </div>
+
+        <div class="form-group">
+          <label for="td-email">Email Address *</label>
+          <input id="td-email" name="email" type="email" class="form-control" [(ngModel)]="tdModel.email" #tdEmail="ngModel" required email placeholder="e.g. neha.kapoor&#64;campus.edu" />
+          <div class="error" *ngIf="tdEmail.invalid && (tdEmail.touched || tdEmail.dirty)">
+            <span *ngIf="tdEmail.errors?.['required']">Email address is required.</span>
+            <span *ngIf="tdEmail.errors?.['email']">Enter a valid email address.</span>
+          </div>
+          <div class="error" *ngIf="serverFieldErrors['email']">{{ serverFieldErrors['email'] }}</div>
+        </div>
+
+        <div class="form-group">
+          <label for="td-phone">Phone (10 Digits) *</label>
+          <input id="td-phone" name="phone" type="tel" class="form-control" [(ngModel)]="tdModel.phone" #tdPhone="ngModel" required pattern="^[0-9]{10}$" placeholder="e.g. 9845012345" />
+          <div class="error" *ngIf="tdPhone.invalid && (tdPhone.touched || tdPhone.dirty)">
+            <span *ngIf="tdPhone.errors?.['required']">Phone number is required.</span>
+            <span *ngIf="tdPhone.errors?.['pattern']">Phone must be exactly 10 digits.</span>
+          </div>
+          <div class="error" *ngIf="serverFieldErrors['phone']">{{ serverFieldErrors['phone'] }}</div>
+        </div>
+
+        <div class="form-group">
+          <label for="td-dept">Department *</label>
+          <select id="td-dept" name="department" class="form-control" [(ngModel)]="tdModel.department" #tdDept="ngModel" required>
+            <option value="">-- Select Department --</option>
+            <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+          </select>
+          <div class="error" *ngIf="tdDept.invalid && (tdDept.touched || tdDept.dirty)">Please select a department.</div>
+          <div class="error" *ngIf="serverFieldErrors['department']">{{ serverFieldErrors['department'] }}</div>
+        </div>
+
+        <div class="form-group">
+          <label for="td-marks">Marks (0–100) *</label>
+          <input id="td-marks" name="marks" type="number" class="form-control" [(ngModel)]="tdModel.marks" #tdMarks="ngModel" required min="0" max="100" step="0.5" />
+          <div class="error" *ngIf="tdMarks.invalid && (tdMarks.touched || tdMarks.dirty)">
+            <span *ngIf="tdMarks.errors?.['required']">Marks are required.</span>
+            <span *ngIf="tdMarks.errors?.['min'] || tdMarks.errors?.['max']">Marks must be between 0 and 100.</span>
+          </div>
+          <div class="error" *ngIf="serverFieldErrors['marks']">{{ serverFieldErrors['marks'] }}</div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" (click)="tdForm.resetForm({ name: '', email: '', phone: '', department: '', marks: 0 })">Reset</button>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting">
+            {{ submitting ? 'Saving...' : 'Submit (Template-Driven)' }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Reactive Form -->
+      <form *ngIf="activeTab === 'reactive'" [formGroup]="reactiveForm" (ngSubmit)="submitReactive()" novalidate>
+        <div class="form-group">
+          <label for="rx-name">Full Name *</label>
+          <input id="rx-name" type="text" class="form-control" formControlName="name" placeholder="e.g. Arjun Desai" />
+          <div class="error" *ngIf="rxError('name', 'required')">Full name is required.</div>
+          <div class="error" *ngIf="rxError('name', 'minlength')">Name must be at least 3 characters.</div>
+          <div class="error" *ngIf="serverFieldErrors['name']">{{ serverFieldErrors['name'] }}</div>
+        </div>
+
+        <div class="form-group">
+          <label for="rx-email">Email Address *</label>
+          <input id="rx-email" type="email" class="form-control" formControlName="email" placeholder="e.g. arjun.desai&#64;campus.edu" />
+          <div class="error" *ngIf="rxError('email', 'required')">Email address is required.</div>
+          <div class="error" *ngIf="rxError('email', 'email')">Enter a valid email address.</div>
+          <div class="error" *ngIf="serverFieldErrors['email']">{{ serverFieldErrors['email'] }}</div>
+        </div>
+
+        <div class="form-group">
+          <label for="rx-phone">Phone (10 Digits) *</label>
+          <input id="rx-phone" type="tel" class="form-control" formControlName="phone" placeholder="e.g. 9845098765" />
+          <div class="error" *ngIf="rxError('phone', 'required')">Phone number is required.</div>
+          <div class="error" *ngIf="rxError('phone', 'pattern')">Phone must be exactly 10 digits.</div>
+          <div class="error" *ngIf="serverFieldErrors['phone']">{{ serverFieldErrors['phone'] }}</div>
+        </div>
+
+        <div class="form-group">
+          <label for="rx-dept">Department *</label>
+          <select id="rx-dept" class="form-control" formControlName="department">
+            <option value="">-- Select Department --</option>
+            <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+          </select>
+          <div class="error" *ngIf="rxError('department', 'required')">Please select a department.</div>
+          <div class="error" *ngIf="serverFieldErrors['department']">{{ serverFieldErrors['department'] }}</div>
+        </div>
+
+        <div class="form-group">
+          <label for="rx-marks">Marks (0–100) *</label>
+          <input id="rx-marks" type="number" class="form-control" formControlName="marks" step="0.5" placeholder="e.g. 92" />
+          <div class="error" *ngIf="rxError('marks', 'required')">Marks are required.</div>
+          <div class="error" *ngIf="rxError('marks', 'min') || rxError('marks', 'max')">Marks must be between 0 and 100.</div>
+          <div class="error" *ngIf="serverFieldErrors['marks']">{{ serverFieldErrors['marks'] }}</div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" (click)="reactiveForm.reset()">Reset</button>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting">
+            {{ submitting ? 'Saving...' : 'Submit (Reactive)' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 style="margin: 0 0 0.75rem; font-size: 1.1rem;">MySQL Registered Students ({{ students.length }})</h2>
+
+      <div *ngIf="loading" class="spinner-row">
+        <span class="spinner"></span>
+        <span>Loading students from MySQL...</span>
+      </div>
+
+      <div *ngIf="!loading && students.length > 0" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Department</th><th>Marks</th><th>Form</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of students">
+              <td>#{{ s.id }}</td>
+              <td>
+                <strong>{{ s.name }}</strong><br />
+                <span class="subtitle">{{ s.email }}</span>
+              </td>
+              <td>{{ s.department }}</td>
+              <td>{{ s.marks | number: '1.1-1' }}</td>
+              <td>
+                <span class="pill" [ngClass]="s.formType === 'reactive' ? 'pill-rx' : 'pill-td'">
+                  {{ s.formType === 'reactive' ? 'Reactive' : 'Template' }}
+                </span>
+              </td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm" (click)="deleteStudent(s)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,38 @@
+.page { max-width: 1140px; margin: 0 auto; padding: 28px 20px 48px; }
+.page-header { margin-bottom: 22px; }
+.eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #2563eb; margin-bottom: 6px; }
+h1 { font-size: 1.7rem; color: #111827; margin-bottom: 6px; }
+.lead { color: #4b5563; max-width: 740px; }
+
+.demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.demo-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+
+.pattern-label { display: inline-block; align-self: flex-start; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.label-normal { background: #f3f4f6; color: #374151; }
+.label-hoc { background: #eff6ff; color: #1d4ed8; }
+.label-rp { background: #ecfdf5; color: #065f46; }
+
+.muted { color: #6b7280; font-size: 0.84rem; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid #d1d5db; background: #ffffff; color: #374151; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; }
+.chip-active { background: #1f2937; border-color: #1f2937; color: #ffffff; }
+
+.mini-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.mini-list li { display: flex; justify-content: space-between; padding: 8px 10px; border: 1px solid #f1f5f9; border-radius: 6px; background: #fafafa; font-size: 0.86rem; }
+.mini-list span { color: #6b7280; }
+
+.panel { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+.panel h2 { font-size: 1.1rem; margin-bottom: 12px; color: #111827; }
+.table-wrap { overflow-x: auto; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.compare-table th, .compare-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+.compare-table th { background: #f8fafc; font-size: 0.78rem; text-transform: uppercase; color: #4b5563; }
+.aspect-col { font-weight: 600; color: #111827; white-space: nowrap; }
+
+.hooks-note { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 8px; padding: 16px 18px; }
+.hooks-note h3 { font-size: 0.98rem; color: #1e3a8a; margin-bottom: 6px; }
+.hooks-note p { font-size: 0.9rem; color: #1e40af; }
+
+@media (max-width: 920px) {
+  .demo-grid { grid-template-columns: 1fr; }
+}

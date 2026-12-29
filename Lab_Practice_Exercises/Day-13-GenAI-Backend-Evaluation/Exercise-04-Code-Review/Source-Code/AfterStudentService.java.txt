@@ -1,0 +1,88 @@
+// ============================================================================
+// AFTER: Reviewed & Refactored StudentService
+// Mirrors the compiled & verified implementation in:
+// Exercise-05-Backend-Mini-Project/Source-Code/student-service/src/main/java/
+//   com/wipro/day13/student/service/StudentService.java
+// ============================================================================
+package com.wipro.day13.student.service;
+
+import com.wipro.day13.student.dto.*;
+import com.wipro.day13.student.entity.Student;
+import com.wipro.day13.student.event.StudentEvent;
+import com.wipro.day13.student.event.StudentEventProducer;
+import com.wipro.day13.student.exception.DuplicateStudentException;
+import com.wipro.day13.student.exception.StudentNotFoundException;
+import com.wipro.day13.student.repository.StudentRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class StudentService {
+
+    private static final Logger log = LoggerFactory.getLogger(StudentService.class);
+
+    // Fix 1: Constructor injection with final fields (immutable, easily Mockito-tested).
+    private final StudentRepository studentRepository;
+    private final AcademicClientService academicClientService;
+    private final StudentEventProducer studentEventProducer;
+
+    public StudentService(StudentRepository studentRepository,
+                          AcademicClientService academicClientService,
+                          StudentEventProducer studentEventProducer) {
+        this.studentRepository = studentRepository;
+        this.academicClientService = academicClientService;
+        this.studentEventProducer = studentEventProducer;
+    }
+
+    // Fix 2 & 4: Read-only transaction + DTO mapping (never leaks JPA @Entity).
+    @Transactional(readOnly = true)
+    public List<StudentResponse> findAll() {
+        return studentRepository.findAll().stream().map(this::toResponse).toList();
+    }
+
+    // Fix 3: Meaningful domain exception instead of unsafe Optional.get().
+    @Transactional(readOnly = true)
+    public StudentResponse findById(Long id) {
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() -> new StudentNotFoundException("Student not found with id: " + id));
+        return toResponse(student);
+    }
+
+    // Fix 4, 5, 6, 7: Transactional write, email normalization, duplicate check, structured logging, Kafka event.
+    @Transactional
+    public StudentResponse register(StudentRequest request) {
+        String normalizedEmail = request.email().trim().toLowerCase();
+        if (studentRepository.existsByEmailIgnoreCase(normalizedEmail)) {
+            throw new DuplicateStudentException("Student already registered with email: " + normalizedEmail);
+        }
+        Student entity = new Student(null,
+                request.name().trim(),
+                normalizedEmail,
+                request.department().trim(),
+                request.semester());
+        Student saved = studentRepository.save(entity);
+        log.info("Registered student id={} email={}", saved.getId(), saved.getEmail());
+        studentEventProducer.publish(new StudentEvent(
+                saved.getId(), saved.getName(), saved.getEmail(), "STUDENT_CREATED"));
+        return toResponse(saved);
+    }
+
+    // Fix 8: Explicit existence check before delete.
+    @Transactional
+    public void delete(Long id) {
+        if (!studentRepository.existsById(id)) {
+            throw new StudentNotFoundException("Student not found with id: " + id);
+        }
+        studentRepository.deleteById(id);
+        log.info("Deleted student id={}", id);
+    }
+
+    private StudentResponse toResponse(Student student) {
+        return new StudentResponse(student.getId(), student.getName(), student.getEmail(),
+                student.getDepartment(), student.getSemester(), student.getCreatedAt());
+    }
+}

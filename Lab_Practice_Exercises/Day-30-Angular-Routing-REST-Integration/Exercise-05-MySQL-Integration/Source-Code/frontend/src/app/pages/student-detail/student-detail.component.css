@@ -1,0 +1,40 @@
+.detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-name { margin: 0.4rem 0 0.15rem; font-size: 1.5rem; }
+
+.marks-box {
+  background: var(--primary-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  text-align: center;
+}
+
+.marks-label { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+.marks-value { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.detail-grid dt { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+.detail-grid dd { margin: 0.25rem 0 0; font-size: 0.98rem; font-weight: 500; }
+
+.detail-actions {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}

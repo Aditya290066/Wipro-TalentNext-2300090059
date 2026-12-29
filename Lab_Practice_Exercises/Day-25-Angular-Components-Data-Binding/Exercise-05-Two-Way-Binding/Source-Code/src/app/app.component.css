@@ -1,0 +1,10 @@
+.range-input {
+  width: 100%;
+  accent-color: #1d4ed8;
+  cursor: pointer;
+}
+code {
+  background: rgba(255, 255, 255, 0.22);
+  padding: 0.08rem 0.32rem;
+  border-radius: 4px;
+}

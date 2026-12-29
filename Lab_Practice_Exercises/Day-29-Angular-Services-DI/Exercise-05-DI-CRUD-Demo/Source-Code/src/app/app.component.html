@@ -1,0 +1,34 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — 3 Components Sharing One Singleton Service</p>
+      </div>
+      <span class="header-badge">Day 29 &bull; Ex 05</span>
+    </div>
+  </header>
+
+  <main class="container">
+    @if (statusMessage) {
+      <div class="toast-banner">{{ statusMessage }}</div>
+    }
+
+    <app-student-stats></app-student-stats>
+
+    <app-student-form
+      [editingStudent]="editingStudent"
+      (saved)="onSaved($event)"
+      (cancelled)="onCancelled()">
+    </app-student-form>
+
+    <app-student-list
+      (editRequested)="onEditRequested($event)"
+      (deleted)="onDeleted($event)">
+    </app-student-list>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 29 Exercise 05 &bull; Angular 19
+  </footer>
+</div>

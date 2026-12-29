@@ -1,0 +1,50 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — Inspecting &#64;Input() Changes with SimpleChanges</p>
+      </div>
+      <span class="header-badge">Day 28 &bull; Ex 03</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Parent Controls (Triggers <code>ngOnChanges</code> in Child)</h2>
+      <p class="muted">
+        Switch the active student or change marks to watch <code>previousValue</code>,
+        <code>currentValue</code>, and <code>firstChange</code> update live.
+      </p>
+
+      <div class="btn-row">
+        @for (student of students; track student.id) {
+          <button
+            type="button"
+            class="btn btn-outline"
+            [class.active]="selectedStudent.id === student.id"
+            (click)="selectStudent(student)">
+            {{ student.name }} ({{ student.department }})
+          </button>
+        }
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-danger" (click)="adjustMarks(-10)">-10 Marks</button>
+        <button type="button" class="btn btn-outline" (click)="adjustMarks(-5)">-5 Marks</button>
+        <button type="button" class="btn btn-outline" (click)="adjustMarks(5)">+5 Marks</button>
+        <button type="button" class="btn btn-primary" (click)="adjustMarks(10)">+10 Marks</button>
+      </div>
+
+      <app-student-detail
+        [studentName]="selectedStudent.name"
+        [department]="selectedStudent.department"
+        [marks]="currentMarks">
+      </app-student-detail>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 28 Exercise 03 &bull; Angular 19
+  </footer>
+</div>

@@ -1,0 +1,23 @@
+<section class="card comp-b">
+  <span class="tag tag-b">Component B — StudentStatsComponent (inject() DI)</span>
+  <h2>Live Shared Statistics</h2>
+  <p class="muted">
+    Injected Instance ID: <code>{{ studentService.instanceId }}</code>
+    (matches Component A — proving ONE singleton instance!).
+  </p>
+
+  <div class="grid-3 stats-grid">
+    <div class="info-box">
+      <span class="info-label">Total Students</span>
+      <span class="info-value">{{ totalCount }}</span>
+    </div>
+    <div class="info-box">
+      <span class="info-label">Active Students</span>
+      <span class="info-value">{{ activeCount }}</span>
+    </div>
+    <div class="info-box">
+      <span class="info-label">Average Marks</span>
+      <span class="info-value">{{ averageMarks }}%</span>
+    </div>
+  </div>
+</section>

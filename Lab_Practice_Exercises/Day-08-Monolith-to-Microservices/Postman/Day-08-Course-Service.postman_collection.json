@@ -1,0 +1,31 @@
+{
+  "info": {
+    "name": "Day 08 - Course Service (8082)",
+    "description": "Independent CRUD collection for course-service on port 8082 backed by wipro_day08_course.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8082", "type": "string" }],
+  "item": [
+    { "name": "Get All Courses", "request": { "method": "GET", "url": "{{baseUrl}}/api/courses" } },
+    { "name": "Get Course by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/courses/1" } },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"courseCode\": \"CS405\",\n  \"title\": \"Microservices Patterns\",\n  \"credits\": 4,\n  \"instructor\": \"Prof. Neha Jain\"\n}" },
+        "url": "{{baseUrl}}/api/courses"
+      }
+    },
+    {
+      "name": "Update Course",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"courseCode\": \"CS405\",\n  \"title\": \"Cloud Microservices Patterns\",\n  \"credits\": 4,\n  \"instructor\": \"Prof. Neha Jain\"\n}" },
+        "url": "{{baseUrl}}/api/courses/4"
+      }
+    },
+    { "name": "Delete Course", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/courses/4" } }
+  ]
+}

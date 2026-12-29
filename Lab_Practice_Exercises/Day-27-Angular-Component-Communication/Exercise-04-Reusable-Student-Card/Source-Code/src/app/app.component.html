@@ -1,0 +1,57 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — One Component API, Multiple Instances</p>
+      </div>
+      <span class="header-badge">Day 27 &bull; Ex 04</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Same <code>&lt;app-student-card&gt;</code> Used Twice</h2>
+      <p class="muted">
+        Each card accepts <code>&#64;Input() student</code>, <code>&#64;Input() isSelected</code>,
+        and emits <code>&#64;Output() studentSelected</code> when clicked.
+      </p>
+
+      <div class="grid-2 cards-grid">
+        <app-student-card
+          [student]="firstStudent"
+          [isSelected]="selectedStudent.id === firstStudent.id"
+          (studentSelected)="onStudentSelected($event)">
+        </app-student-card>
+
+        <app-student-card
+          [student]="secondStudent"
+          [isSelected]="selectedStudent.id === secondStudent.id"
+          (studentSelected)="onStudentSelected($event)">
+        </app-student-card>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Currently Selected Student</h2>
+      <dl class="detail-list">
+        <dt>Name</dt>
+        <dd><strong>{{ selectedStudent.name }}</strong></dd>
+        <dt>Roll Number</dt>
+        <dd>{{ selectedStudent.rollNumber }}</dd>
+        <dt>Department</dt>
+        <dd>{{ selectedStudent.department }}</dd>
+        <dt>Semester</dt>
+        <dd>Semester {{ selectedStudent.semester }}</dd>
+        <dt>Marks</dt>
+        <dd>{{ selectedStudent.marks }} / 100</dd>
+        <dt>Email</dt>
+        <dd>{{ selectedStudent.email }}</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 27 Exercise 04 &bull; Angular 19
+  </footer>
+</div>

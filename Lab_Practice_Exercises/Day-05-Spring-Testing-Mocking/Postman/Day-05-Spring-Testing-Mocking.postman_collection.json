@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Day 05 - Spring Testing & Mocking (H2 / MockMvc Endpoints)",
+    "description": "Optional manual Postman collection matching the /students endpoints tested by MockMvc in Day 05 (H2 in-memory DB). Override baseUrl if running on an alternate port (e.g., 8102).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "studentId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 - POST /students (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "const j = pm.response.json(); if (j.id) pm.collectionVariables.set('studentId', String(j.id));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"email\": \"aarav@wipro.edu\",\n  \"department\": \"Computer Science\",\n  \"marks\": 88\n}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    { "name": "02 - GET /students (200 OK)", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+    { "name": "03 - GET /students/{id} (200 OK)", "request": { "method": "GET", "url": "{{baseUrl}}/students/{{studentId}}" } },
+    {
+      "name": "04 - PUT /students/{id} (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Aarav K. Sharma\",\n  \"email\": \"aarav@wipro.edu\",\n  \"department\": \"AI & DS\",\n  \"marks\": 95\n}"
+        },
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    { "name": "05 - GET /students/999 (404 Not Found)", "request": { "method": "GET", "url": "{{baseUrl}}/students/999" } },
+    { "name": "06 - DELETE /students/{id} (204 No Content)", "request": { "method": "DELETE", "url": "{{baseUrl}}/students/{{studentId}}" } }
+  ]
+}

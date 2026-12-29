@@ -1,0 +1,20 @@
+<section class="timer-box">
+  <div class="timer-head">
+    <div>
+      <span class="tag-child">SessionTimerComponent (&lt;app-session-timer&gt;)</span>
+      <h3>Live Student Portal Session Timer</h3>
+    </div>
+    <span class="badge badge-pass">Interval Active</span>
+  </div>
+
+  <div class="timer-display">
+    <span class="timer-number">{{ elapsedSeconds }}s</span>
+    <span class="muted">Mounted at {{ startedAt }}</span>
+  </div>
+
+  <p class="muted">
+    Open the browser console to see <code>[Timer Tick]</code> logs every second.
+    Click <strong>Destroy Timer Component</strong> above to run <code>ngOnDestroy()</code>
+    and verify <code>clearInterval()</code> stops ticking immediately.
+  </p>
+</section>

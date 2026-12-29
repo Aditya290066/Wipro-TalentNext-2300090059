@@ -1,0 +1,85 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 25 · Exercise 05 — Two-Way Data Binding (<code>[(ngModel)]</code> with <code>FormsModule</code>)</p>
+      </div>
+      <span class="header-badge">[(ngModel)]</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2">
+      <section class="card">
+        <h2>Edit Student Details</h2>
+        <div class="form-group">
+          <label for="s-name">Student Name</label>
+          <input id="s-name" type="text" class="form-control" [(ngModel)]="studentName" />
+        </div>
+
+        <div class="form-group">
+          <label for="s-dept">Department</label>
+          <select id="s-dept" class="form-control" [(ngModel)]="department">
+            @for (dept of departments; track dept) {
+              <option [value]="dept">{{ dept }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="s-email">Email Address</label>
+          <input id="s-email" type="email" class="form-control" [(ngModel)]="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="s-marks">Marks (0–100): <strong>{{ marks }}</strong></label>
+          <input
+            id="s-marks"
+            type="range"
+            min="0"
+            max="100"
+            [(ngModel)]="marks"
+            class="range-input"
+          />
+        </div>
+
+        <button class="btn btn-outline" (click)="resetDefaults()">Reset to Default</button>
+      </section>
+
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+          <h2>Live Preview Card</h2>
+          <span class="badge" [class.badge-pass]="marks >= 40" [class.badge-fail]="marks < 40">
+            {{ statusLabel }}
+          </span>
+        </div>
+
+        <dl class="detail-list" style="margin-top: 1rem;">
+          <dt>Name</dt>
+          <dd>{{ studentName || '(Not entered)' }}</dd>
+          <dt>Department</dt>
+          <dd>{{ department }}</dd>
+          <dt>Email</dt>
+          <dd>{{ email || '(Not entered)' }}</dd>
+          <dt>Marks</dt>
+          <dd>{{ marks }} / 100</dd>
+          <dt>Grade</dt>
+          <dd><strong>{{ gradeLabel }}</strong></dd>
+        </dl>
+
+        <div class="progress-track" style="margin-top: 1.1rem;">
+          <div
+            class="progress-fill"
+            [style.width.%]="marks"
+            [style.background-color]="marks >= 75 ? '#1d4ed8' : marks >= 40 ? '#15803d' : '#b91c1c'"
+          ></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 25 · Two-Way Binding Demo
+  </footer>
+</div>

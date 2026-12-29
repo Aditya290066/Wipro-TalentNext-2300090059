@@ -1,0 +1,31 @@
+<article class="student-card" [class.selected]="isSelected" (click)="onSelect()">
+  <div class="card-head">
+    <div class="avatar-circle">{{ initials }}</div>
+    <div class="head-text">
+      <h3>{{ student.name }}</h3>
+      <span class="sub">{{ student.rollNumber }} &bull; {{ student.department }}</span>
+    </div>
+  </div>
+
+  <div class="card-stats">
+    <div class="stat-line">
+      <span class="muted">Marks</span>
+      <strong>{{ student.marks }}%</strong>
+    </div>
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="student.marks"
+        [style.background-color]="student.marks >= 85 ? '#1d4ed8' : student.marks >= 40 ? '#16a34a' : '#dc2626'">
+      </div>
+    </div>
+    <div class="stat-line tags-line">
+      <span [class]="resultClass">{{ resultText }}</span>
+      @if (isSelected) {
+        <span class="selected-chip">Selected</span>
+      } @else {
+        <span class="muted">Sem {{ student.semester }}</span>
+      }
+    </div>
+  </div>
+</article>

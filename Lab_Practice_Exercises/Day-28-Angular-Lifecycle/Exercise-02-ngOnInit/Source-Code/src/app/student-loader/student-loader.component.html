@@ -1,0 +1,68 @@
+<section class="card">
+  <div class="top-row">
+    <div>
+      <h2>Student Records Loaded in <code>ngOnInit()</code></h2>
+      <p class="muted">Batch Code (from <code>&#64;Input()</code>): <strong>{{ batchCode }}</strong></p>
+    </div>
+    <button type="button" class="btn btn-outline" (click)="loadStudents()" [disabled]="isLoading">
+      Reload Records
+    </button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-box">Loading student records for {{ batchCode }}...</div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Marks</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of students; track student.id) {
+            <tr>
+              <td><strong>{{ student.rollNumber }}</strong></td>
+              <td>{{ student.name }}</td>
+              <td><span class="badge badge-info">{{ student.department }}</span></td>
+              <td>{{ student.marks }} / 100</td>
+              <td>
+                <span class="badge" [class.badge-distinction]="student.marks >= 85" [class.badge-pass]="student.marks < 85">
+                  {{ student.marks >= 85 ? 'Distinction' : 'Pass' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+<section class="card">
+  <h2>Constructor vs <code>ngOnInit()</code> Execution Log</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Stage</th>
+          <th>Observation</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (log of timelineLogs; track log.step) {
+          <tr>
+            <td>{{ log.step }}</td>
+            <td><code>{{ log.stage }}</code></td>
+            <td>{{ log.detail }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

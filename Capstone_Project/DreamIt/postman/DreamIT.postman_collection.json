@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "DreamIT — University Placement Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Admin Login (JWT)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const d = pm.response.json();", "if (d.accessToken) pm.environment.set('adminToken', d.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@dreamit.com\",\n  \"password\": \"Admin@123\"\n}" }
+          }
+        },
+        {
+          "name": "Student Login (Eligible 9.02)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const d = pm.response.json();", "if (d.accessToken) pm.environment.set('studentToken', d.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"student@dreamit.com\",\n  \"password\": \"Student@123\"\n}" }
+          }
+        },
+        {
+          "name": "Ineligible Student Login (6.5)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const d = pm.response.json();", "if (d.accessToken) pm.environment.set('ineligibleStudentToken', d.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"ineligible@dreamit.com\",\n  \"password\": \"Student@123\"\n}" }
+          }
+        },
+        {
+          "name": "Recruiter Login (Microsoft)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const d = pm.response.json();", "if (d.accessToken) pm.environment.set('recruiterToken', d.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"recruiter@dreamit.com\",\n  \"password\": \"Recruiter@123\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Placement & Eligibility",
+      "item": [
+        {
+          "name": "List Active Drives",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/placements/active"
+          }
+        },
+        {
+          "name": "Check Eligibility (Student vs Drive)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/eligibility/{{studentId}}/{{driveId}}"
+          }
+        },
+        {
+          "name": "Configure Eligibility Criteria (7.0 CGPA)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{recruiterToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/eligibility/criteria",
+            "body": { "mode": "raw", "raw": "{\n  \"driveId\": 1,\n  \"minimumCgpa\": 7.0,\n  \"minimumTenthPercentage\": 60,\n  \"minimumTwelfthPercentage\": 60,\n  \"maximumActiveBacklogs\": 0,\n  \"eligibleDepartments\": [\"CSE\", \"IT\", \"CSIT\"],\n  \"eligibleGraduationYears\": [2026, 2027],\n  \"academicVerificationRequired\": true\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Applications & Lifecycle",
+      "item": [
+        {
+          "name": "Submit Eligible Application",
+          "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json();", "if (d.id) pm.environment.set('applicationId', d.id);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/applications",
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"driveId\": 1\n}" }
+          }
+        },
+        {
+          "name": "Duplicate Application (Expect 409)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('409 Conflict', () => pm.response.to.have.status(409));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/applications",
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"driveId\": 1\n}" }
+          }
+        },
+        {
+          "name": "Get Student Notifications (Kafka-backed)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/notifications"
+          }
+        },
+        {
+          "name": "Admin Analytics Overview",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/analytics/overview"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Security & Circuit Breaker",
+      "item": [
+        {
+          "name": "Unauthenticated Access (Expect 401)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/students" }
+        },
+        {
+          "name": "Eligibility Circuit Breaker Health",
+          "request": { "method": "GET", "url": "http://localhost:8085/actuator/circuitbreakers" }
+        }
+      ]
+    }
+  ]
+}

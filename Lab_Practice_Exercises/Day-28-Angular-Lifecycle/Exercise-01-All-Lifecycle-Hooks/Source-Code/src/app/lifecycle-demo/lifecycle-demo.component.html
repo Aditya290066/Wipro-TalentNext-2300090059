@@ -1,0 +1,16 @@
+<section class="demo-child">
+  <div class="demo-top">
+    <span class="tag-child">LifecycleDemoComponent (&lt;app-lifecycle-demo&gt;)</span>
+    <span class="badge badge-pass">Active in DOM</span>
+  </div>
+
+  <h3 #statusHeading>Tracking: {{ studentName }}</h3>
+  <p class="muted">
+    Current Marks (via <code>&#64;Input()</code>): <strong>{{ marks }} / 100</strong>
+  </p>
+
+  <div class="projected-box">
+    <span class="info-label">Projected Content (&lt;ng-content&gt;)</span>
+    <ng-content></ng-content>
+  </div>
+</section>

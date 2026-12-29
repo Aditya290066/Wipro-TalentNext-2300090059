@@ -1,0 +1,12 @@
+.compact-table th,
+.compact-table td {
+  padding: 0.38rem 0.55rem;
+}
+code {
+  background: rgba(255, 255, 255, 0.22);
+  padding: 0.08rem 0.3rem;
+  border-radius: 4px;
+}
+th code {
+  background: #e2e8f0;
+}

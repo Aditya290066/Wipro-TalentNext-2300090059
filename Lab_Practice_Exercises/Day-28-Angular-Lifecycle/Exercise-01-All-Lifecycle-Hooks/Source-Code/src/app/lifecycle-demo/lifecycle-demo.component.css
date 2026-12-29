@@ -1,0 +1,33 @@
+.demo-child {
+  background: #f0fdf4;
+  border: 2px dashed #16a34a;
+  border-radius: 10px;
+  padding: 1.2rem 1.35rem;
+  margin-top: 1rem;
+}
+
+.demo-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.tag-child {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+}
+
+.projected-box {
+  margin-top: 0.8rem;
+  padding: 0.75rem 0.9rem;
+  background: #ffffff;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+}

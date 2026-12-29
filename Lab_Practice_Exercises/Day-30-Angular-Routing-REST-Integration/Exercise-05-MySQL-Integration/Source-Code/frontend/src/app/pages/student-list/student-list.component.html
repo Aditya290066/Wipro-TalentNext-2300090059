@@ -1,0 +1,66 @@
+<div class="page-header">
+  <div>
+    <h1>Students Directory</h1>
+    <p class="subtitle">Real-time records fetched via <code>HttpClient</code> from MySQL.</p>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn btn-secondary" (click)="fetchStudents()" [disabled]="loading">Refresh</button>
+    <a class="btn btn-primary" routerLink="/add-student">+ Add Student</a>
+  </div>
+</div>
+
+<div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+<div *ngIf="errorMessage" class="alert alert-error">
+  <strong>Error:</strong> {{ errorMessage }}
+  <div style="margin-top: 0.5rem;">
+    <button type="button" class="btn btn-secondary btn-sm" (click)="fetchStudents()">Try Again</button>
+  </div>
+</div>
+
+<div class="card">
+  <div *ngIf="loading" class="loading-box">
+    <span class="spinner"></span>
+    <span>Loading students from Spring Boot REST API...</span>
+  </div>
+
+  <div *ngIf="!loading && !errorMessage && students.length === 0" class="alert alert-info" style="margin-bottom: 0;">
+    No student records found in the database. Click <strong>+ Add Student</strong> to create the first record.
+  </div>
+
+  <div *ngIf="!loading && students.length > 0" class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Marks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of students">
+          <td>#{{ student.id }}</td>
+          <td><strong>{{ student.name }}</strong></td>
+          <td>{{ student.email }}</td>
+          <td><span class="badge">{{ student.department }}</span></td>
+          <td>{{ student.marks | number: '1.1-1' }}</td>
+          <td class="actions-cell">
+            <a class="btn btn-secondary btn-sm" [routerLink]="['/students', student.id]">View</a>
+            <button
+              type="button"
+              class="btn btn-danger btn-sm"
+              [disabled]="deletingId === student.id"
+              (click)="deleteStudent(student)"
+            >
+              {{ deletingId === student.id ? 'Deleting...' : 'Delete' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="record-count">Showing <strong>{{ students.length }}</strong> student record(s) from MySQL.</p>
+  </div>
+</div>

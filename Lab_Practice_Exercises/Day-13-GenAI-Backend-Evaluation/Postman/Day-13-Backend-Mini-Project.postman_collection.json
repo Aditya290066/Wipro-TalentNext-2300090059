@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "Day 13 — GenAI Backend Evaluation & Microservices Mini Project",
+    "description": "Covers API Gateway routing, direct service endpoints, OpenFeign + Resilience4J aggregation, Exercise 01/02 negative & duplicate test cases, Actuator circuit breakers, and Springdoc OpenAPI endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:8080" },
+    { "key": "eurekaUrl", "value": "http://localhost:8761" },
+    { "key": "studentUrl", "value": "http://localhost:8081" },
+    { "key": "courseUrl", "value": "http://localhost:8082" },
+    { "key": "marksUrl", "value": "http://localhost:8083" }
+  ],
+  "item": [
+    {
+      "name": "01 - Gateway Routes",
+      "item": [
+        { "name": "List Students (Gateway)", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/students" } },
+        { "name": "Student 1 Combined Details (OpenFeign + R4J)", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/students/1/details" } },
+        { "name": "List Courses (Gateway)", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/courses" } },
+        { "name": "List Marks (Gateway)", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/marks" } },
+        { "name": "Marks for Student 1 (Gateway)", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/marks/student/1" } },
+        { "name": "Consumed Kafka Events Log (Gateway)", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/marks/events" } }
+      ]
+    },
+    {
+      "name": "02 - Exercise 01 & 02 Validation / Debugging",
+      "item": [
+        {
+          "name": "TC-02 Register Valid Student (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Kiran Patel\",\n  \"email\": \"kiran.patel@wipro.edu\",\n  \"department\": \"Information Tech\",\n  \"semester\": 4\n}" },
+            "url": "{{gatewayUrl}}/api/students"
+          }
+        },
+        {
+          "name": "TC-04 Invalid Semester 9 (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Bad Sem\",\n  \"email\": \"bad.sem@wipro.edu\",\n  \"department\": \"Computer Science\",\n  \"semester\": 9\n}" },
+            "url": "{{gatewayUrl}}/api/students"
+          }
+        },
+        {
+          "name": "TC-06 Duplicate Email Case-Insensitive (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Dup Aarav\",\n  \"email\": \"AARAV.SHARMA@WIPRO.EDU\",\n  \"department\": \"Computer Science\",\n  \"semester\": 6\n}" },
+            "url": "{{gatewayUrl}}/api/students"
+          }
+        },
+        {
+          "name": "TC-07 Missing Student 9999 (404)",
+          "request": { "method": "GET", "url": "{{gatewayUrl}}/api/students/9999" }
+        },
+        {
+          "name": "TC-16 Invalid Marks Score 105 (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"score\": 105,\n  \"examType\": \"FINAL\"\n}" },
+            "url": "{{gatewayUrl}}/api/marks"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Discovery, Actuator & OpenAPI",
+      "item": [
+        { "name": "Eureka Registry Apps (JSON)", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{eurekaUrl}}/eureka/apps" } },
+        { "name": "Student Service Circuit Breakers", "request": { "method": "GET", "url": "{{studentUrl}}/actuator/circuitbreakers" } },
+        { "name": "Student Service Health", "request": { "method": "GET", "url": "{{studentUrl}}/actuator/health" } },
+        { "name": "Student OpenAPI Spec", "request": { "method": "GET", "url": "{{studentUrl}}/v3/api-docs" } },
+        { "name": "Course OpenAPI Spec", "request": { "method": "GET", "url": "{{courseUrl}}/v3/api-docs" } },
+        { "name": "Marks OpenAPI Spec", "request": { "method": "GET", "url": "{{marksUrl}}/v3/api-docs" } }
+      ]
+    }
+  ]
+}

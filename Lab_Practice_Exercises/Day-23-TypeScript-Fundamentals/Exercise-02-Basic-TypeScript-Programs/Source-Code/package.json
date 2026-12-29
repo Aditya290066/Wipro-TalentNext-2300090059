@@ -1,0 +1,20 @@
+{
+  "name": "day23-ex02-basic-typescript-programs",
+  "version": "1.0.0",
+  "description": "Day 23 Exercise 02 - Six basic TypeScript programs",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "run:variables": "node dist/01-variables.js",
+    "run:types": "node dist/02-data-types.js",
+    "run:arrays": "node dist/03-arrays.js",
+    "run:functions": "node dist/04-functions.js",
+    "run:loops": "node dist/05-loops.js",
+    "run:conditions": "node dist/06-conditions.js",
+    "run:all": "node dist/01-variables.js && node dist/02-data-types.js && node dist/03-arrays.js && node dist/04-functions.js && node dist/05-loops.js && node dist/06-conditions.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.7.2"
+  }
+}

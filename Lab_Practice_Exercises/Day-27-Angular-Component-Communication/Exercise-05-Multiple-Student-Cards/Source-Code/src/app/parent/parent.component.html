@@ -1,0 +1,82 @@
+<section class="grid-3 stats-row">
+  <div class="info-box">
+    <span class="info-label">Total Student Cards</span>
+    <span class="info-value">{{ students.length }}</span>
+  </div>
+  <div class="info-box">
+    <span class="info-label">Average Marks</span>
+    <span class="info-value">{{ averageMarks }}%</span>
+  </div>
+  <div class="info-box">
+    <span class="info-label">Total Selections Made</span>
+    <span class="info-value">{{ selectionCount }}</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>Student Roster (6 Reusable Cards)</h2>
+      <p class="muted">Rendered using <code>&#64;for (student of students; track student.id)</code>.</p>
+    </div>
+    <button
+      type="button"
+      class="btn btn-outline"
+      (click)="clearSelection()"
+      [disabled]="!selectedStudent">
+      Clear Selection
+    </button>
+  </div>
+
+  <div class="cards-grid">
+    @for (student of students; track student.id) {
+      <app-student-card
+        [student]="student"
+        [isSelected]="selectedStudent?.id === student.id"
+        (studentSelected)="onStudentSelected($event)">
+      </app-student-card>
+    }
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Selected Student Details</h2>
+    @if (selectedStudent) {
+      <dl class="detail-list">
+        <dt>Full Name</dt>
+        <dd><strong>{{ selectedStudent.name }}</strong></dd>
+        <dt>Roll Number</dt>
+        <dd>{{ selectedStudent.rollNumber }}</dd>
+        <dt>Department</dt>
+        <dd>{{ selectedStudent.department }}</dd>
+        <dt>Semester</dt>
+        <dd>Semester {{ selectedStudent.semester }}</dd>
+        <dt>Marks</dt>
+        <dd>{{ selectedStudent.marks }} / 100</dd>
+        <dt>Attendance</dt>
+        <dd>{{ selectedStudent.attendance }}%</dd>
+        <dt>Email</dt>
+        <dd>{{ selectedStudent.email }}</dd>
+        <dt>City</dt>
+        <dd>{{ selectedStudent.city }}</dd>
+      </dl>
+    } @else {
+      <div class="empty-state">
+        No student selected. Click any card above to inspect full details.
+      </div>
+    }
+  </section>
+
+  <section class="card">
+    <h2>Selection History (Latest 6)</h2>
+    <ul class="history-list">
+      @for (item of history; track item.id) {
+        <li>
+          <span><strong>{{ item.studentName }}</strong> ({{ item.rollNumber }})</span>
+          <span class="muted">{{ item.timestamp }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

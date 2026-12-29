@@ -1,0 +1,85 @@
+<div class="page">
+  <div class="header">
+    <span class="status-pill">Day 31 · Exercise 02 · Reactive Forms</span>
+    <h1>Student Registration Form</h1>
+    <p class="subtitle">
+      Built with <code>ReactiveFormsModule</code>, <code>FormBuilder</code>, <code>FormGroup</code>, and
+      <code>Validators</code> (<code>required</code>, <code>minLength</code>, <code>email</code>,
+      <code>pattern</code>, <code>min(0)</code>, <code>max(100)</code>).
+    </p>
+  </div>
+
+  <div *ngIf="successMessage" class="alert-success">{{ successMessage }}</div>
+
+  <div class="card">
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="rx-name">Full Name *</label>
+          <input id="rx-name" type="text" formControlName="name" placeholder="e.g. Diya Menon" />
+          <div class="error" *ngIf="hasError('name', 'required')">Full name is required.</div>
+          <div class="error" *ngIf="hasError('name', 'minlength')">Minimum 3 characters required.</div>
+        </div>
+
+        <div class="field">
+          <label for="rx-email">Email Address *</label>
+          <input id="rx-email" type="email" formControlName="email" placeholder="e.g. diya.menon&#64;campus.edu" />
+          <div class="error" *ngIf="hasError('email', 'required')">Email address is required.</div>
+          <div class="error" *ngIf="hasError('email', 'email')">Enter a valid email address.</div>
+        </div>
+
+        <div class="field">
+          <label for="rx-phone">Phone (10 Digits) *</label>
+          <input id="rx-phone" type="tel" formControlName="phone" placeholder="e.g. 9876501122" />
+          <div class="error" *ngIf="hasError('phone', 'required')">Phone number is required.</div>
+          <div class="error" *ngIf="hasError('phone', 'pattern')">Phone must be exactly 10 digits.</div>
+        </div>
+
+        <div class="field">
+          <label for="rx-dept">Department *</label>
+          <select id="rx-dept" formControlName="department">
+            <option value="">-- Select Department --</option>
+            <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+          </select>
+          <div class="error" *ngIf="hasError('department', 'required')">Please select a department.</div>
+        </div>
+
+        <div class="field">
+          <label for="rx-marks">Marks (0–100) *</label>
+          <input id="rx-marks" type="number" formControlName="marks" step="0.5" placeholder="e.g. 94.5" />
+          <div class="error" *ngIf="hasError('marks', 'required')">Marks are required.</div>
+          <div class="error" *ngIf="hasError('marks', 'min')">Marks cannot be less than 0.</div>
+          <div class="error" *ngIf="hasError('marks', 'max')">Marks cannot exceed 100.</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" (click)="onReset()">Reset</button>
+        <button type="submit" class="btn btn-primary" [disabled]="registrationForm.invalid">Register Student</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top: 0; font-size: 1.1rem;">Submitted Entries ({{ submissions.length }})</h2>
+    <p *ngIf="submissions.length === 0" class="subtitle" style="margin-bottom: 0;">
+      Submit a valid registration above to see it recorded. For MySQL persistence, see Exercise 05.
+    </p>
+    <table *ngIf="submissions.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Phone</th><th>Department</th><th>Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of submissions">
+          <td><strong>{{ item.name }}</strong></td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.phone }}</td>
+          <td>{{ item.department }}</td>
+          <td>{{ item.marks }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{
+  "name": "day23-ex04-inheritance",
+  "version": "1.0.0",
+  "description": "Day 23 Exercise 04 - Class inheritance with extends and super()",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/inheritance.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.7.2"
+  }
+}

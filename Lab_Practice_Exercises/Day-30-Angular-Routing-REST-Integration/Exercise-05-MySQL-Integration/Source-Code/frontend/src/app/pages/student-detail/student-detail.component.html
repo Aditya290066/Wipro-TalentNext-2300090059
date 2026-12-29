@@ -1,0 +1,60 @@
+<div class="page-header">
+  <div>
+    <h1>Student Details</h1>
+    <p class="subtitle">Loaded dynamically via route parameter <code>/students/{{ studentId ?? ':id' }}</code>.</p>
+  </div>
+  <a class="btn btn-secondary" routerLink="/students">&larr; Back to Students</a>
+</div>
+
+<div *ngIf="loading" class="card loading-box">
+  <span class="spinner"></span>
+  <span>Fetching student #{{ studentId }} from backend...</span>
+</div>
+
+<div *ngIf="!loading && errorMessage" class="alert alert-error">
+  <strong>Unable to load student:</strong> {{ errorMessage }}
+  <div style="margin-top: 0.5rem;">
+    <button *ngIf="studentId" type="button" class="btn btn-secondary btn-sm" (click)="loadStudent(studentId)">Retry</button>
+    <a class="btn btn-secondary btn-sm" routerLink="/students" style="margin-left: 0.4rem;">Return to List</a>
+  </div>
+</div>
+
+<div *ngIf="!loading && student" class="card">
+  <div class="detail-top">
+    <div>
+      <span class="badge">ID #{{ student.id }}</span>
+      <h2 class="detail-name">{{ student.name }}</h2>
+      <p class="subtitle">{{ student.department }}</p>
+    </div>
+    <div class="marks-box">
+      <span class="marks-label">Marks</span>
+      <span class="marks-value">{{ student.marks | number: '1.1-1' }} / 100</span>
+    </div>
+  </div>
+
+  <dl class="detail-grid">
+    <div>
+      <dt>Email Address</dt>
+      <dd>{{ student.email }}</dd>
+    </div>
+    <div>
+      <dt>Phone Number</dt>
+      <dd>{{ student.phone }}</dd>
+    </div>
+    <div>
+      <dt>Department</dt>
+      <dd>{{ student.department }}</dd>
+    </div>
+    <div>
+      <dt>Registered On</dt>
+      <dd>{{ student.createdAt ? (student.createdAt | date: 'medium') : 'N/A' }}</dd>
+    </div>
+  </dl>
+
+  <div class="detail-actions">
+    <a class="btn btn-secondary" routerLink="/students">Back to Directory</a>
+    <button type="button" class="btn btn-danger" [disabled]="deleting" (click)="deleteStudent()">
+      {{ deleting ? 'Deleting...' : 'Delete Student' }}
+    </button>
+  </div>
+</div>

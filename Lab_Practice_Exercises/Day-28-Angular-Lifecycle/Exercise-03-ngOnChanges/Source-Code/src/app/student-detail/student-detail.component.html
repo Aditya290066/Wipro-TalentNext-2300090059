@@ -1,0 +1,65 @@
+<section class="child-panel">
+  <div class="top-row">
+    <div>
+      <span class="tag-child">StudentDetailComponent (&lt;app-student-detail&gt;)</span>
+      <h3>{{ studentName }} — {{ department }}</h3>
+    </div>
+    <span
+      class="badge"
+      [class.badge-distinction]="marks >= 85"
+      [class.badge-pass]="marks >= 40 && marks < 85"
+      [class.badge-fail]="marks < 40">
+      Marks: {{ marks }} / 100
+    </span>
+  </div>
+
+  <div class="progress-track">
+    <div
+      class="progress-fill"
+      [style.width.%]="marks"
+      [style.background-color]="marks >= 85 ? '#1d4ed8' : marks >= 40 ? '#16a34a' : '#dc2626'">
+    </div>
+  </div>
+</section>
+
+<section class="card log-card">
+  <div class="top-row">
+    <h2><code>SimpleChanges</code> History Log</h2>
+    <button type="button" class="btn btn-outline" (click)="clearHistory()">Clear History</button>
+  </div>
+
+  @if (changeHistory.length === 0) {
+    <div class="empty-state">No changes recorded. Switch students or update marks above.</div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Property</th>
+            <th>previousValue</th>
+            <th>currentValue</th>
+            <th>firstChange</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of changeHistory; track item.seq) {
+            <tr>
+              <td>{{ item.seq }}</td>
+              <td><code>{{ item.property }}</code></td>
+              <td>{{ item.previousValue }}</td>
+              <td><strong>{{ item.currentValue }}</strong></td>
+              <td>
+                <span class="badge" [class.badge-warning]="item.firstChange" [class.badge-info]="!item.firstChange">
+                  {{ item.firstChange }}
+                </span>
+              </td>
+              <td>{{ item.time }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,169 @@
+<div class="shell">
+  <mat-toolbar color="primary" class="topbar">
+    <button mat-button type="button" class="menu-toggle" (click)="sidenavOpened = !sidenavOpened" aria-label="Toggle navigation">
+      &#9776; Menu
+    </button>
+    <span class="toolbar-title">Student Management System · Day 32</span>
+    <span class="spacer"></span>
+    <button mat-raised-button type="button" class="add-top-btn" (click)="openAddDialog()">
+      + Add Student
+    </button>
+  </mat-toolbar>
+
+  <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav mode="side" [opened]="sidenavOpened" class="sidenav">
+      <div class="sidenav-heading">NAVIGATION</div>
+      <button mat-button class="nav-btn" [class.active]="activeSection === 'dashboard'" (click)="setSection('dashboard')">
+        Dashboard
+      </button>
+      <button mat-button class="nav-btn" [class.active]="activeSection === 'students'" (click)="setSection('students')">
+        Students Table
+      </button>
+      <button mat-button class="nav-btn" [class.active]="activeSection === 'about'" (click)="setSection('about')">
+        About Project
+      </button>
+
+      <div class="sidenav-meta">
+        <div><strong>Stack</strong></div>
+        <div>Angular Material 19</div>
+        <div>Spring Boot 3.4.5</div>
+        <div>MySQL <code>wipro_day32_student</code></div>
+      </div>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+      <div *ngIf="errorMessage" class="error-banner">
+        <strong>Backend Error:</strong> {{ errorMessage }}
+        <button mat-stroked-button type="button" style="margin-left: 12px;" (click)="loadStudents()">Retry</button>
+      </div>
+
+      <!-- Dashboard KPI Cards -->
+      <section *ngIf="activeSection === 'dashboard'" class="stats-grid">
+        <mat-card appearance="outlined" class="stat-card">
+          <mat-card-subtitle>Total Students</mat-card-subtitle>
+          <div class="stat-number">{{ totalCount }}</div>
+          <div class="stat-caption">Live MySQL records</div>
+        </mat-card>
+        <mat-card appearance="outlined" class="stat-card">
+          <mat-card-subtitle>Active Students</mat-card-subtitle>
+          <div class="stat-number success-text">{{ activeCount }}</div>
+          <div class="stat-caption">Currently enrolled</div>
+        </mat-card>
+        <mat-card appearance="outlined" class="stat-card">
+          <mat-card-subtitle>Average Marks</mat-card-subtitle>
+          <div class="stat-number">{{ averageMarks }}%</div>
+          <div class="stat-caption">Overall score average</div>
+        </mat-card>
+        <mat-card appearance="outlined" class="stat-card">
+          <mat-card-subtitle>Departments</mat-card-subtitle>
+          <div class="stat-number">{{ departmentCount }}</div>
+          <div class="stat-caption">Academic streams</div>
+        </mat-card>
+      </section>
+
+      <!-- Student Table Card (visible on Dashboard and Students sections) -->
+      <mat-card *ngIf="activeSection === 'dashboard' || activeSection === 'students'" appearance="outlined" class="table-card">
+        <div class="table-toolbar">
+          <div>
+            <h2 class="section-title">Students Directory</h2>
+            <p class="section-subtitle">
+              Full CRUD using <code>MatTable</code>, <code>MatPaginator</code>, <code>MatSort</code>, and <code>MatDialog</code>.
+            </p>
+          </div>
+          <div class="search-controls">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+              <mat-label>Search name, email, or department</mat-label>
+              <input
+                matInput
+                [(ngModel)]="searchKeyword"
+                (keyup.enter)="applyServerSearch()"
+                placeholder="e.g. Data Science"
+              />
+            </mat-form-field>
+            <button mat-flat-button color="primary" type="button" (click)="applyServerSearch()">Search</button>
+            <button mat-stroked-button type="button" (click)="clearSearch()">Clear</button>
+            <button mat-stroked-button type="button" (click)="loadStudents()">Refresh</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table mat-table [dataSource]="dataSource" matSort class="students-table">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+              <td mat-cell *matCellDef="let s">#{{ s.id }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+              <td mat-cell *matCellDef="let s"><strong>{{ s.name }}</strong></td>
+            </ng-container>
+
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+              <td mat-cell *matCellDef="let s">{{ s.email }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="department">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+              <td mat-cell *matCellDef="let s"><span class="dept-pill">{{ s.department }}</span></td>
+            </ng-container>
+
+            <ng-container matColumnDef="marks">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Marks</th>
+              <td mat-cell *matCellDef="let s">{{ s.marks | number: '1.1-1' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+              <td mat-cell *matCellDef="let s">
+                <span class="status-badge" [ngClass]="s.status === 'Active' ? 'status-active' : 'status-inactive'">
+                  {{ s.status }}
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let s" class="actions-cell">
+                <button mat-stroked-button color="primary" type="button" (click)="openEditDialog(s)">Edit</button>
+                <button mat-stroked-button color="warn" type="button" (click)="openDeleteDialog(s)">Delete</button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+            <tr class="mat-row" *matNoDataRow>
+              <td class="mat-cell empty-cell" [attr.colspan]="displayedColumns.length">
+                {{ loading ? 'Loading student records...' : 'No matching students found in MySQL.' }}
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 8, 10, 25]" showFirstLastButtons></mat-paginator>
+      </mat-card>
+
+      <!-- About Section -->
+      <mat-card *ngIf="activeSection === 'about'" appearance="outlined" class="about-card">
+        <mat-card-title>About Day 32 — Angular Material Mini-Project</mat-card-title>
+        <mat-card-content style="margin-top: 12px; line-height: 1.7;">
+          <p>This full-stack Student Management System demonstrates all 9 required Angular Material 19 components:</p>
+          <ul>
+            <li><strong>MatToolbar</strong> — Top application header with menu toggle &amp; Add Student button</li>
+            <li><strong>MatSidenav</strong> — Collapsible left navigation drawer</li>
+            <li><strong>MatTable</strong> — Structured student data grid</li>
+            <li><strong>MatPaginator</strong> — Configurable page sizes (5, 8, 10, 25)</li>
+            <li><strong>MatSort</strong> — Sortable table columns</li>
+            <li><strong>MatFormField</strong> &amp; <strong>MatInput</strong> — Server-side search filter &amp; dialog form fields</li>
+            <li><strong>MatButton</strong> — Action buttons across toolbar, table, and dialogs</li>
+            <li><strong>MatDialog</strong> — Add/Edit Student dialog and Delete Confirmation dialog</li>
+          </ul>
+          <p>API Endpoint: <code>{{ apiUrl }}</code></p>
+        </mat-card-content>
+      </mat-card>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

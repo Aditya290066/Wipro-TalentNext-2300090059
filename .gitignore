@@ -1,0 +1,60 @@
+# Java / Maven
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Preserve Maven wrapper jar if present
+!.mvn/wrapper/maven-wrapper.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# Node / React / Angular / TypeScript
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+.angular/
+**/.angular/
+.angular/cache/
+**/.angular/cache/
+coverage/
+**/coverage/
+*.tsbuildinfo
+
+# Secrets & Environment
+.env
+**/.env
+*.local
+*.pem
+*.key
+*.p12
+*.jks
+application-local.properties
+**/application-local.properties
+!*.example
+!**/*.example
+
+# IDE & OS
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+.settings/
+**/.settings/
+.project
+**/.project
+.classpath
+**/.classpath
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*~

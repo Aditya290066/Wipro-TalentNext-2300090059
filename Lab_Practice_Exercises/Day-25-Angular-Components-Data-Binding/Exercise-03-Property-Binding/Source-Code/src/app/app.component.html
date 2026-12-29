@@ -1,0 +1,63 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 25 · Exercise 03 — Property Binding ([src], [alt], [title], [value], [disabled], [class.pass])</p>
+      </div>
+      <span class="header-badge">Property Binding</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="profile-header">
+        <img
+          class="avatar"
+          [src]="avatarUrl"
+          [alt]="avatarAlt"
+          [title]="avatarTitle"
+        />
+        <div>
+          <h2>{{ studentName }}</h2>
+          <p class="muted">{{ department }} · {{ email }}</p>
+          <p [class.pass]="isPassed" [class.fail]="!isPassed" style="margin-top: 0.25rem;">
+            Marks: {{ marks }}/100 — {{ isPassed ? 'PASS ([class.pass] active)' : 'FAIL ([class.fail] active)' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="roll-code">Bound via <code>[value]</code> (read-only snapshot)</label>
+        <input id="roll-code" class="form-control" type="text" [value]="readonlyCode" readonly />
+      </div>
+
+      <div class="btn-row">
+        <button
+          class="btn btn-primary"
+          [disabled]="isSubmissionLocked"
+          [title]="isSubmissionLocked ? 'Locked — click Unlock first' : 'Ready to submit'"
+        >
+          Submit Final Marks
+        </button>
+
+        <button class="btn btn-outline" (click)="toggleLock()">
+          {{ isSubmissionLocked ? 'Unlock Submit Button' : 'Lock Submit Button' }}
+        </button>
+
+        <button class="btn btn-outline" (click)="toggleResult()">
+          Toggle Marks (Pass ↔ Fail)
+        </button>
+      </div>
+
+      <p class="muted" style="margin-top: 0.85rem;">
+        Hover over the student avatar or the Submit button to see dynamic <code>[title]</code> tooltips.
+        The avatar uses a safe inline SVG data URI (no external network dependency).
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 25 · Property Binding Demo
+  </footer>
+</div>

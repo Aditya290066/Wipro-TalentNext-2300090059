@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "Day 06 - OpenAPI & Swagger Student API",
+    "description": "Postman Collection v2.1 for testing OpenAPI docs (/v3/api-docs), Swagger UI (/swagger-ui/index.html), and Student CRUD endpoints against wipro_day06_openapi. Override baseUrl to http://localhost:8104 if port 8080 is occupied by Jenkins.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "studentId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 - Fetch OpenAPI 3 JSON (/v3/api-docs)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Valid OpenAPI 3 spec', () => pm.expect(pm.response.json()).to.have.property('openapi'));"
+            ]
+          }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{baseUrl}}/v3/api-docs" }
+    },
+    {
+      "name": "02 - Check Swagger UI HTML (/swagger-ui/index.html)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/swagger-ui/index.html" }
+    },
+    {
+      "name": "03 - POST Create Student (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "const j = pm.response.json(); if (j.id) pm.collectionVariables.set('studentId', String(j.id));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Diya Nair\",\n  \"email\": \"diya.nair@wipro.edu\",\n  \"department\": \"Computer Science\",\n  \"marks\": 90\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    { "name": "04 - GET All Students (200 OK)", "request": { "method": "GET", "url": "{{baseUrl}}/api/students" } },
+    { "name": "05 - GET Student By ID (200 OK)", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/{{studentId}}" } },
+    {
+      "name": "06 - PUT Update Student (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Diya Nair\",\n  \"email\": \"diya.nair@wipro.edu\",\n  \"department\": \"AI & Data Science\",\n  \"marks\": 95\n}"
+        },
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    },
+    { "name": "07 - GET Missing Student (404 Not Found)", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/99999" } },
+    { "name": "08 - DELETE Student (204 No Content)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/{{studentId}}" } }
+  ]
+}

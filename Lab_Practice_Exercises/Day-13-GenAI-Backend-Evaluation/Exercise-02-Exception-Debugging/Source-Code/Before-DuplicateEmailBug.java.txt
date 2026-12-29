@@ -1,0 +1,29 @@
+// ============================================================================
+// BEFORE (Buggy Pattern — NOT compiled into Exercise 05)
+// Problem: Duplicate email hits MySQL UNIQUE constraint `uk_students_email`
+//          and leaks an unhandled DataIntegrityViolationException -> HTTP 500.
+//          Also lacks @Valid DTO validation and returns the raw JPA @Entity.
+// ============================================================================
+package com.wipro.day13.student.debug.before;
+
+import com.wipro.day13.student.entity.Student;
+import com.wipro.day13.student.repository.StudentRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/students")
+public class BuggyStudentController {
+
+    @Autowired
+    private StudentRepository studentRepository;
+
+    @PostMapping
+    public Student register(@RequestBody Student student) {
+        // BUG 1: No @Valid annotation -> bad emails / null semester pass straight to DB.
+        // BUG 2: No case-insensitive duplicate check before save().
+        // BUG 3: No @RestControllerAdvice handler for DataIntegrityViolationException.
+        // RESULT: Duplicate email crashes with HTTP 500 Internal Server Error + SQL error text!
+        return studentRepository.save(student);
+    }
+}

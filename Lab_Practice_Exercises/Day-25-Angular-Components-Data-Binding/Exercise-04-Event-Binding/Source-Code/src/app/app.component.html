@@ -1,0 +1,84 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 25 · Exercise 04 — Event Binding ((click), (input), (keyup.enter), (submit))</p>
+      </div>
+      <span class="header-badge">Event Binding</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Live Action Feedback</h2>
+      <div class="info-box">
+        <span class="info-label">Last Triggered Event</span>
+        <span class="info-value">{{ lastEventMessage }}</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>{{ studentName }} — Interactive Controls</h2>
+      <div class="grid-3" style="margin: 0.75rem 0;">
+        <div class="info-box">
+          <span class="info-label">Marks</span>
+          <span class="info-value">{{ marks }} / 100</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">Attendance Days</span>
+          <span class="info-value">{{ attendanceDays }} days</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">Details Panel</span>
+          <span class="info-value">{{ showDetails ? 'Visible' : 'Hidden' }}</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" (click)="adjustMarks(5)">+5 Marks</button>
+        <button class="btn btn-outline" (click)="adjustMarks(-5)">-5 Marks</button>
+        <button class="btn btn-primary" (click)="markPresent()">Mark Present (+1)</button>
+        <button class="btn btn-outline" (click)="toggleDetails()">
+          {{ showDetails ? 'Hide Details' : 'Show Details' }}
+        </button>
+        <button class="btn btn-danger" (click)="resetAll()">Reset All</button>
+      </div>
+    </section>
+
+    @if (showDetails) {
+      <section class="card">
+        <h2>Student Remarks — Form & Keyboard Events</h2>
+        <form (submit)="onQuickSubmit($event, noteInput)">
+          <div class="form-group">
+            <label for="note-input">Type a remark and press Enter (<code>(keyup.enter)</code>) or click Save (<code>(submit)</code>)</label>
+            <input
+              #noteInput
+              id="note-input"
+              type="text"
+              class="form-control"
+              placeholder="e.g., Scored full marks in viva"
+              (input)="onNoteInput($event)"
+              (keyup.enter)="addNoteFromEnter(noteInput)"
+            />
+          </div>
+          <p class="muted" style="margin-bottom: 0.6rem;">
+            Live preview via <code>(input)</code>: <strong>{{ typedNote || '(empty)' }}</strong>
+          </p>
+          <button type="submit" class="btn btn-primary">Save Remark</button>
+        </form>
+
+        <h3 style="margin-top: 1.1rem;">Saved Remarks ({{ savedNotes.length }})</h3>
+        <ul style="margin-left: 1.25rem; margin-top: 0.4rem;">
+          @for (note of savedNotes; track $index) {
+            <li>{{ note }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 25 · Event Binding Demo
+  </footer>
+</div>

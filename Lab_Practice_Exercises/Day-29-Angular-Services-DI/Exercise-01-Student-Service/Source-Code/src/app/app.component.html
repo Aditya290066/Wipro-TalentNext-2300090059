@@ -1,0 +1,91 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — &#64;Injectable(&#123; providedIn: 'root' &#125;)</p>
+      </div>
+      <span class="header-badge">Day 29 &bull; Ex 01</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid-3 stats-gap">
+      <div class="info-box">
+        <span class="info-label">Service Instance ID</span>
+        <span class="info-value">{{ serviceId }}</span>
+      </div>
+      <div class="info-box">
+        <span class="info-label">Created At</span>
+        <span class="info-value">{{ serviceCreatedAt }}</span>
+      </div>
+      <div class="info-box">
+        <span class="info-label">Departments</span>
+        <span class="info-value">{{ departments.join(', ') }}</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Lookup Student via Service Method</h2>
+      <div class="lookup-row">
+        <div class="form-group lookup-input">
+          <label for="lookupId">Enter Student ID (1–4)</label>
+          <input
+            id="lookupId"
+            type="number"
+            min="1"
+            class="form-control"
+            [(ngModel)]="lookupId" />
+        </div>
+        <button type="button" class="btn btn-primary" (click)="lookupById()">
+          Call getStudentById()
+        </button>
+      </div>
+
+      @if (lookupPerformed) {
+        @if (foundStudent) {
+          <div class="result-box">
+            <strong>Found:</strong> {{ foundStudent.name }} ({{ foundStudent.rollNumber }}) —
+            {{ foundStudent.department }}, {{ foundStudent.marks }} marks, {{ foundStudent.email }}
+          </div>
+        } @else {
+          <div class="empty-state">No student found with ID {{ lookupId }}.</div>
+        }
+      }
+    </section>
+
+    <section class="card">
+      <h2>Students Supplied by <code>StudentService</code></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Roll No</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Marks</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (student of students; track student.studentId) {
+              <tr>
+                <td>{{ student.studentId }}</td>
+                <td><strong>{{ student.rollNumber }}</strong></td>
+                <td>{{ student.name }}</td>
+                <td><span class="badge badge-info">{{ student.department }}</span></td>
+                <td>{{ student.marks }}</td>
+                <td>{{ student.email }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 29 Exercise 01 &bull; Angular 19
+  </footer>
+</div>

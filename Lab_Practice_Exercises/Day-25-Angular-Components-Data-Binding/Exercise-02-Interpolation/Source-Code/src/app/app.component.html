@@ -1,0 +1,51 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 25 · Exercise 02 — One-Way Interpolation ({{ '{{ expression }}' }})</p>
+      </div>
+      <span class="header-badge">Interpolation</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>{{ getGreeting() }}</h2>
+      <p class="muted">All values below are rendered using Angular interpolation syntax.</p>
+
+      <div class="grid-3" style="margin-top: 1rem;">
+        <div class="info-box">
+          <span class="info-label">1. Property Binding Text</span>
+          <span class="info-value">{{ studentName }} ({{ department }})</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">2. Arithmetic Expression</span>
+          <span class="info-value">{{ internalMarks + examMarks }} / {{ maxMarks }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">3. Method Call</span>
+          <span class="info-value">{{ getGrade() }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Detailed Expression Examples</h2>
+      <dl class="detail-list">
+        <dt>String Uppercase Expr</dt>
+        <dd>{{ studentName.toUpperCase() }}</dd>
+        <dt>Remaining Marks to 100</dt>
+        <dd>{{ maxMarks - getTotalMarks() }} marks</dd>
+        <dt>Ternary Expression</dt>
+        <dd>{{ attendancePercent >= 75 ? 'Eligible for Final Exam' : 'Attendance Shortage' }}</dd>
+        <dt>Summary Method Call</dt>
+        <dd>Total Score: {{ getTotalMarks() }}% | Grade: {{ getGrade() }}</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 25 · Interpolation Demo
+  </footer>
+</div>

@@ -1,0 +1,48 @@
+<section class="child-panel">
+  <div class="panel-top">
+    <div>
+      <span class="tag-child">ChildComponent (&lt;app-child&gt;)</span>
+      <h3>Pick a Student to Emit to Parent</h3>
+    </div>
+    <button type="button" class="btn btn-danger" (click)="onClear()" [disabled]="activeId === null">
+      Clear Selection
+    </button>
+  </div>
+
+  <p class="muted">
+    Clicking <strong>Send to Parent</strong> calls
+    <code>this.studentSelected.emit(student)</code> using <code>EventEmitter&lt;Student&gt;</code>.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Dept</th>
+          <th>Marks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students; track student.id) {
+          <tr [class.row-active]="activeId === student.id">
+            <td><strong>{{ student.rollNumber }}</strong></td>
+            <td>{{ student.name }}</td>
+            <td><span class="badge badge-info">{{ student.department }}</span></td>
+            <td>{{ student.marks }}</td>
+            <td>
+              <button
+                type="button"
+                class="btn btn-primary"
+                (click)="onChooseStudent(student)">
+                {{ activeId === student.id ? 'Selected' : 'Send to Parent' }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

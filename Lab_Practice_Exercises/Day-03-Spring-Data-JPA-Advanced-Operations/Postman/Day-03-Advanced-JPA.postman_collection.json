@@ -1,0 +1,287 @@
+{
+  "info": {
+    "name": "Day 03 - Spring Data JPA Advanced Operations",
+    "description": "Covers Exercise 01 (Pagination & Sorting), Exercise 02 (One-to-One, One-to-Many, Many-to-One, Many-to-Many), and Exercise 03 (JPQL). Override baseUrl variables if running on alternate ports 8094-8097.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "pagingUrl", "value": "http://localhost:8084", "type": "string" },
+    { "key": "oneToOneUrl", "value": "http://localhost:8085", "type": "string" },
+    { "key": "oneToManyUrl", "value": "http://localhost:8086", "type": "string" },
+    { "key": "manyToOneUrl", "value": "http://localhost:8087", "type": "string" },
+    { "key": "manyToManyUrl", "value": "http://localhost:8088", "type": "string" },
+    { "key": "jpqlUrl", "value": "http://localhost:8089", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Ex 01 - Pagination & Sorting",
+      "item": [
+        {
+          "name": "Get Page 0 Size 3",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{pagingUrl}}/students/page?page=0&size=3",
+              "host": ["{{pagingUrl}}"],
+              "path": ["students", "page"],
+              "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "3" }]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Page size <= 3', () => pm.expect(pm.response.json().content.length).to.be.at.most(3));"] } }]
+        },
+        {
+          "name": "Sort By Name ASC",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{pagingUrl}}/students/sort/name?direction=asc",
+              "host": ["{{pagingUrl}}"],
+              "path": ["students", "sort", "name"],
+              "query": [{ "key": "direction", "value": "asc" }]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Sort By Marks DESC",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{pagingUrl}}/students/sort/marks?direction=desc",
+              "host": ["{{pagingUrl}}"],
+              "path": ["students", "sort", "marks"],
+              "query": [{ "key": "direction", "value": "desc" }]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Filter CSE Paged & Sorted",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{pagingUrl}}/students/department/CSE?page=0&size=3&sortBy=marks&direction=desc",
+              "host": ["{{pagingUrl}}"],
+              "path": ["students", "department", "CSE"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "3" },
+                { "key": "sortBy", "value": "marks" },
+                { "key": "direction", "value": "desc" }
+              ]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.response.json().content.forEach(s => pm.expect(s.department).to.eql('CSE'));"] } }]
+        },
+        {
+          "name": "Paged and Sorted By Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{pagingUrl}}/students/paged-sorted?page=0&size=3&sortBy=studentName&direction=asc",
+              "host": ["{{pagingUrl}}"],
+              "path": ["students", "paged-sorted"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "3" },
+                { "key": "sortBy", "value": "studentName" },
+                { "key": "direction", "value": "asc" }
+              ]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Ex 02A - One-to-One",
+      "item": [
+        {
+          "name": "Create Student With Address",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"email\": \"aarav.o2o@university.edu\",\n  \"address\": {\n    \"street\": \"42 MG Road\",\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"pincode\": \"560001\"\n  }\n}"
+            },
+            "url": { "raw": "{{oneToOneUrl}}/students", "host": ["{{oneToOneUrl}}"], "path": ["students"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));", "pm.test('Address persisted', () => pm.expect(pm.response.json().address.addressId).to.be.a('number'));"] } }]
+        },
+        {
+          "name": "Get All Students With Address",
+          "request": { "method": "GET", "url": { "raw": "{{oneToOneUrl}}/students", "host": ["{{oneToOneUrl}}"], "path": ["students"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Ex 02B - One-to-Many",
+      "item": [
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"departmentName\": \"Computer Science\"\n}" },
+            "url": { "raw": "{{oneToManyUrl}}/departments", "host": ["{{oneToManyUrl}}"], "path": ["departments"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "Add Student to Dept 1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Aarav Sharma\",\n  \"email\": \"aarav.o2m@university.edu\"\n}" },
+            "url": { "raw": "{{oneToManyUrl}}/departments/1/students", "host": ["{{oneToManyUrl}}"], "path": ["departments", "1", "students"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "Get Department 1 Students",
+          "request": { "method": "GET", "url": { "raw": "{{oneToManyUrl}}/departments/1/students", "host": ["{{oneToManyUrl}}"], "path": ["departments", "1", "students"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Returns array', () => pm.expect(pm.response.json()).to.be.an('array'));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Ex 02C - Many-to-One",
+      "item": [
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"departmentName\": \"ECE\",\n  \"hodName\": \"Dr. Kavitha\"\n}" },
+            "url": { "raw": "{{manyToOneUrl}}/departments", "host": ["{{manyToOneUrl}}"], "path": ["departments"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "Create Student In Dept 1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Riya Gupta\",\n  \"email\": \"riya.m2o@university.edu\"\n}" },
+            "url": { "raw": "{{manyToOneUrl}}/students/department/1", "host": ["{{manyToOneUrl}}"], "path": ["students", "department", "1"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "Get Department For Student 1",
+          "request": { "method": "GET", "url": { "raw": "{{manyToOneUrl}}/students/1/department", "host": ["{{manyToOneUrl}}"], "path": ["students", "1", "department"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has departmentName', () => pm.expect(pm.response.json()).to.have.property('departmentName'));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Ex 02D - Many-to-Many",
+      "item": [
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseCode\": \"CS101\",\n  \"courseTitle\": \"Spring Boot\"\n}" },
+            "url": { "raw": "{{manyToManyUrl}}/courses", "host": ["{{manyToManyUrl}}"], "path": ["courses"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Arjun Nair\",\n  \"email\": \"arjun.m2m@university.edu\"\n}" },
+            "url": { "raw": "{{manyToManyUrl}}/students", "host": ["{{manyToManyUrl}}"], "path": ["students"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"] } }]
+        },
+        {
+          "name": "Enroll Student 1 In Course 1",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{manyToManyUrl}}/students/1/enroll/1", "host": ["{{manyToManyUrl}}"], "path": ["students", "1", "enroll", "1"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Get Student 1 Courses",
+          "request": { "method": "GET", "url": { "raw": "{{manyToManyUrl}}/students/1/courses", "host": ["{{manyToManyUrl}}"], "path": ["students", "1", "courses"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Get Course 1 Students",
+          "request": { "method": "GET", "url": { "raw": "{{manyToManyUrl}}/courses/1/students", "host": ["{{manyToManyUrl}}"], "path": ["courses", "1", "students"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Ex 03 - JPQL Queries",
+      "item": [
+        {
+          "name": "By Department Code (CSE)",
+          "request": { "method": "GET", "url": { "raw": "{{jpqlUrl}}/jpql/students/department/CSE", "host": ["{{jpqlUrl}}"], "path": ["jpql", "students", "department", "CSE"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "By Marks At Least 88.5",
+          "request": { "method": "GET", "url": { "raw": "{{jpqlUrl}}/jpql/students/marks/88.5", "host": ["{{jpqlUrl}}"], "path": ["jpql", "students", "marks", "88.5"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "By Marks Range (75-90)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{jpqlUrl}}/jpql/students/marks-range?min=75&max=90",
+              "host": ["{{jpqlUrl}}"],
+              "path": ["jpql", "students", "marks-range"],
+              "query": [{ "key": "min", "value": "75" }, { "key": "max", "value": "90" }]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Partial Name Search (sharma)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{jpqlUrl}}/jpql/students/search?name=sharma",
+              "host": ["{{jpqlUrl}}"],
+              "path": ["jpql", "students", "search"],
+              "query": [{ "key": "name", "value": "sharma" }]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Average Marks",
+          "request": { "method": "GET", "url": { "raw": "{{jpqlUrl}}/jpql/students/average-marks", "host": ["{{jpqlUrl}}"], "path": ["jpql", "students", "average-marks"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has averageMarks', () => pm.expect(pm.response.json()).to.have.property('averageMarks'));"] } }]
+        },
+        {
+          "name": "Total Count",
+          "request": { "method": "GET", "url": { "raw": "{{jpqlUrl}}/jpql/students/count", "host": ["{{jpqlUrl}}"], "path": ["jpql", "students", "count"] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has totalStudents', () => pm.expect(pm.response.json()).to.have.property('totalStudents'));"] } }]
+        },
+        {
+          "name": "JPQL JOIN By Department Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{jpqlUrl}}/jpql/students/join/department-name?name=Computer%20Science",
+              "host": ["{{jpqlUrl}}"],
+              "path": ["jpql", "students", "join", "department-name"],
+              "query": [{ "key": "name", "value": "Computer%20Science" }]
+            }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"] } }]
+        }
+      ]
+    }
+  ]
+}

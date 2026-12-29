@@ -1,0 +1,36 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — Clean Separation of Concerns</p>
+      </div>
+      <span class="header-badge">Day 29 &bull; Ex 02</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid-2 compare-grid">
+      <div class="card before-card">
+        <h3>Before (Tightly Coupled)</h3>
+        <p class="muted">
+          Hardcoded student array lived directly inside <code>StudentComponent</code>.
+          Other components could not reuse or stay synced with it.
+        </p>
+      </div>
+      <div class="card after-card">
+        <h3>After (Separated via Service)</h3>
+        <p class="muted">
+          <code>StudentService</code> owns data and filtering logic.
+          <code>StudentComponent</code> focuses strictly on UI rendering and user events.
+        </p>
+      </div>
+    </section>
+
+    <app-student></app-student>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 29 Exercise 02 &bull; Angular 19
+  </footer>
+</div>

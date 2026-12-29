@@ -1,0 +1,32 @@
+{
+  "info": {
+    "name": "Day 08 - Student Service (8081)",
+    "description": "Independent CRUD collection for student-service on port 8081 backed by wipro_day08_student.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8081", "type": "string" }],
+  "item": [
+    { "name": "Get All Students", "request": { "method": "GET", "url": "{{baseUrl}}/api/students" } },
+    { "name": "Get Student by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/1" } },
+    { "name": "Get Students by Department", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/department/CSE" } },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"rollNumber\": \"EC2026-009\",\n  \"fullName\": \"Sneha Patel\",\n  \"email\": \"sneha.patel@wipro.edu\",\n  \"departmentCode\": \"ECE\",\n  \"semester\": 5\n}" },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"rollNumber\": \"EC2026-009\",\n  \"fullName\": \"Sneha Patel\",\n  \"email\": \"sneha.patel@wipro.edu\",\n  \"departmentCode\": \"ECE\",\n  \"semester\": 6\n}" },
+        "url": "{{baseUrl}}/api/students/4"
+      }
+    },
+    { "name": "Delete Student", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/4" } }
+  ]
+}

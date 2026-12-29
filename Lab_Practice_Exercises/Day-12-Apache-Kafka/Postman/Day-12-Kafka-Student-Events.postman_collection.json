@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "Day 12 - Apache Kafka Student Events",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Register a student on student-service (8081) to publish to Kafka topic student-events, then verify marks-service (8083) consumed the event."
+  },
+  "item": [
+    {
+      "name": "1. Get All Students (8081)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/students"
+      }
+    },
+    {
+      "name": "2. Register Student & Publish Kafka Event (8081)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Meera Nair\",\n  \"email\": \"meera.nair@wipro.edu\",\n  \"department\": \"Computer Science\",\n  \"semester\": 6\n}"
+        },
+        "url": "http://localhost:8081/api/students"
+      }
+    },
+    {
+      "name": "3. Republish Event for Student 1 (8081)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8081/api/students/1/publish-event"
+      }
+    },
+    {
+      "name": "4. Get Received Kafka Events (8083)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/api/marks/events"
+      }
+    },
+    {
+      "name": "5. Get All Marks incl. Pending Records (8083)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/api/marks"
+      }
+    }
+  ]
+}

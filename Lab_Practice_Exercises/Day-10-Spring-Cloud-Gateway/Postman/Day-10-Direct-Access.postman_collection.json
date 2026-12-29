@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Day 10 - Direct Microservice Access",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Direct calls to student-service (8081), course-service (8082), and marks-service (8083) bypassing the API Gateway."
+  },
+  "item": [
+    {
+      "name": "Get All Students (Direct 8081)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/students"
+      }
+    },
+    {
+      "name": "Get Student 1 (Direct 8081)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/students/1"
+      }
+    },
+    {
+      "name": "Get All Courses (Direct 8082)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/courses"
+      }
+    },
+    {
+      "name": "Get All Marks (Direct 8083)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/api/marks"
+      }
+    },
+    {
+      "name": "Get Marks by Student 1 (Direct 8083)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/api/marks/student/1"
+      }
+    }
+  ]
+}

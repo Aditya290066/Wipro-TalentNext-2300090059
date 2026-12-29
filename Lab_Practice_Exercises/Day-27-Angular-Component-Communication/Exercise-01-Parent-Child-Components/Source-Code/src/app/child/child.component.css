@@ -1,0 +1,38 @@
+.child-box {
+  background: #f0fdf4;
+  border: 2px dashed #16a34a;
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.box-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.tag-child {
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.selector-code {
+  background: #ffffff;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  color: #166534;
+}
+
+.mini-grid {
+  margin-top: 0.85rem;
+}

@@ -1,0 +1,62 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: student-service-route
+          uri: lb://STUDENT-SERVICE
+          predicates:
+            - Path=/api/students/**
+
+        - id: course-service-route
+          uri: lb://COURSE-SERVICE
+          predicates:
+            - Path=/api/courses/**
+
+        - id: marks-service-route
+          uri: lb://MARKS-SERVICE
+          predicates:
+            - Path=/api/marks/**
+
+        - id: student-rewrite-route
+          uri: lb://STUDENT-SERVICE
+          predicates:
+            - Path=/gateway/students/**
+          filters:
+            - RewritePath=/gateway/students(?<segment>.*), /api/students$\{segment}
+
+        - id: course-rewrite-route
+          uri: lb://COURSE-SERVICE
+          predicates:
+            - Path=/gateway/courses/**
+          filters:
+            - RewritePath=/gateway/courses(?<segment>.*), /api/courses$\{segment}
+
+        - id: marks-rewrite-route
+          uri: lb://MARKS-SERVICE
+          predicates:
+            - Path=/gateway/marks/**
+          filters:
+            - RewritePath=/gateway/marks(?<segment>.*), /api/marks$\{segment}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    com.wipro.day10.gateway: INFO

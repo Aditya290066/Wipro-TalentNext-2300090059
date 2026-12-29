@@ -1,0 +1,30 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — Passing Data Downward with Property Binding</p>
+      </div>
+      <span class="header-badge">Day 27 &bull; Ex 02</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <app-parent></app-parent>
+    </section>
+
+    <section class="card">
+      <h2>Data Flow Direction</h2>
+      <p class="muted">
+        <code>ParentComponent</code> owns the <code>students</code> array and binds
+        <code>[student]="selectedStudent"</code> and <code>[batchLabel]="batchLabel"</code>.
+        <code>ChildComponent</code> receives both values read-only through <code>&#64;Input()</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 27 Exercise 02 &bull; Angular 19
+  </footer>
+</div>

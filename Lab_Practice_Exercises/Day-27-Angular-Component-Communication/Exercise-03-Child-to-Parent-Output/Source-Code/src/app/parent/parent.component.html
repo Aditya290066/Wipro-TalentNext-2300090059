@@ -1,0 +1,45 @@
+<section class="parent-panel">
+  <div class="panel-top">
+    <div>
+      <span class="tag-parent">ParentComponent (&lt;app-parent&gt;)</span>
+      <h2>Data Received via <code>&#64;Output()</code></h2>
+    </div>
+    <span class="badge badge-distinction">Events Received: {{ eventCount }}</span>
+  </div>
+
+  @if (receivedStudent) {
+    <div class="received-card">
+      <h3>{{ receivedStudent.name }}</h3>
+      <dl class="detail-list">
+        <dt>Roll Number</dt>
+        <dd>{{ receivedStudent.rollNumber }}</dd>
+        <dt>Department</dt>
+        <dd>{{ receivedStudent.department }}</dd>
+        <dt>Marks</dt>
+        <dd>{{ receivedStudent.marks }} / 100</dd>
+        <dt>Email</dt>
+        <dd>{{ receivedStudent.email }}</dd>
+      </dl>
+    </div>
+  } @else {
+    <div class="empty-state">
+      No student received yet. Click <strong>Send to Parent</strong> in the child table below.
+    </div>
+  }
+
+  <app-child
+    (studentSelected)="onStudentSelected($event)"
+    (selectionCleared)="onSelectionCleared()">
+  </app-child>
+
+  @if (eventLog.length > 0) {
+    <div class="log-box">
+      <h3>Recent Emitted Events</h3>
+      <ul>
+        @for (entry of eventLog; track entry) {
+          <li>{{ entry }}</li>
+        }
+      </ul>
+    </div>
+  }
+</section>

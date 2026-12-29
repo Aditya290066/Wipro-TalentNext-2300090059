@@ -1,0 +1,14 @@
+{
+  "name": "day23-ex05-interfaces",
+  "version": "1.0.0",
+  "description": "Day 23 Exercise 05 - TypeScript interfaces implemented by classes",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/interfaces.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.7.2"
+  }
+}

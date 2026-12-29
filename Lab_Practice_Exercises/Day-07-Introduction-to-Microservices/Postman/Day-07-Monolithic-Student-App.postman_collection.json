@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "Day 07 - Monolithic Student Management App",
+    "description": "Full CRUD collection for the Day 07 Spring Boot monolith (Department, Student, Course, Marks). Default server.port is 8080; use baseUrl=http://localhost:8110 when running alongside Jenkins.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8110",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "Get All Departments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/departments" }
+        },
+        {
+          "name": "Get Department by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/departments/1" }
+        },
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"code\": \"AIML\",\n  \"name\": \"AI & Machine Learning\",\n  \"headOfDepartment\": \"Dr. Kiran Rao\"\n}" },
+            "url": "{{baseUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"code\": \"AIML\",\n  \"name\": \"Artificial Intelligence & ML\",\n  \"headOfDepartment\": \"Dr. Kiran Rao\"\n}" },
+            "url": "{{baseUrl}}/api/departments/4"
+          }
+        },
+        {
+          "name": "Delete Department",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/departments/4" }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Get All Students",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/students" }
+        },
+        {
+          "name": "Get Student by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/students/1" }
+        },
+        {
+          "name": "Get Students by Department",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/students/department/1" }
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"rollNumber\": \"CS2026-010\",\n  \"fullName\": \"Diya Nair\",\n  \"email\": \"diya.nair@wipro.edu\",\n  \"semester\": 6,\n  \"departmentId\": 1\n}" },
+            "url": "{{baseUrl}}/api/students"
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"rollNumber\": \"CS2026-010\",\n  \"fullName\": \"Diya Nair\",\n  \"email\": \"diya.nair@wipro.edu\",\n  \"semester\": 7,\n  \"departmentId\": 1\n}" },
+            "url": "{{baseUrl}}/api/students/4"
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/4" }
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Get All Courses",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/courses" }
+        },
+        {
+          "name": "Get Course by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/courses/1" }
+        },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseCode\": \"CS405\",\n  \"title\": \"Microservices Architecture\",\n  \"credits\": 4,\n  \"instructor\": \"Prof. Neha Jain\"\n}" },
+            "url": "{{baseUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseCode\": \"CS405\",\n  \"title\": \"Cloud Microservices Architecture\",\n  \"credits\": 4,\n  \"instructor\": \"Prof. Neha Jain\"\n}" },
+            "url": "{{baseUrl}}/api/courses/4"
+          }
+        },
+        {
+          "name": "Delete Course",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/courses/4" }
+        }
+      ]
+    },
+    {
+      "name": "Marks",
+      "item": [
+        {
+          "name": "Get All Marks",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/marks" }
+        },
+        {
+          "name": "Get Marks by Student",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/student/1" }
+        },
+        {
+          "name": "Get Marks by Course",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/course/1" }
+        },
+        {
+          "name": "Create Marks",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 3,\n  \"score\": 91,\n  \"examType\": \"FINAL\"\n}" },
+            "url": "{{baseUrl}}/api/marks"
+          }
+        },
+        {
+          "name": "Update Marks",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 3,\n  \"score\": 95,\n  \"examType\": \"FINAL\"\n}" },
+            "url": "{{baseUrl}}/api/marks/5"
+          }
+        },
+        {
+          "name": "Delete Marks",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/marks/5" }
+        }
+      ]
+    }
+  ]
+}

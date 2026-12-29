@@ -1,0 +1,78 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 26 · Exercise 02 — Traditional Structural Directives (*ngIf, *ngFor, [ngSwitch])</p>
+      </div>
+      <span class="header-badge">CommonModule Directives</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <h2>Student Roster (<code>*ngFor</code> &amp; <code>*ngIf</code>)</h2>
+        <button class="btn btn-outline" (click)="toggleFilter()">
+          {{ showPassedOnly ? 'Show All Students' : 'Show Passed Only' }}
+        </button>
+      </div>
+
+      <p class="muted" *ngIf="showPassedOnly" style="margin-top: 0.4rem;">
+        Filter active: displaying only students with marks &ge; 40.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Dept</th>
+              <th>Marks</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of visibleStudents; let idx = index">
+              <td>{{ idx + 1 }}</td>
+              <td>{{ student.id }}</td>
+              <td>{{ student.name }}</td>
+              <td>{{ student.department }}</td>
+              <td>{{ student.marks }}</td>
+              <td>
+                <span class="badge badge-pass" *ngIf="student.marks >= 40; else failedTpl">PASS</span>
+                <ng-template #failedTpl>
+                  <span class="badge badge-fail">FAIL</span>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Grade Description (<code>[ngSwitch]</code> / <code>*ngSwitchCase</code> / <code>*ngSwitchDefault</code>)</h2>
+      <div class="btn-row" style="margin-bottom: 1rem;">
+        <button class="btn btn-outline" [class.active]="selectedGrade === 'A'" (click)="setGrade('A')">Grade A</button>
+        <button class="btn btn-outline" [class.active]="selectedGrade === 'B'" (click)="setGrade('B')">Grade B</button>
+        <button class="btn btn-outline" [class.active]="selectedGrade === 'C'" (click)="setGrade('C')">Grade C</button>
+        <button class="btn btn-outline" [class.active]="selectedGrade === 'F'" (click)="setGrade('F')">Other (F)</button>
+      </div>
+
+      <div class="info-box" [ngSwitch]="selectedGrade">
+        <span class="info-label">Selected Grade: {{ selectedGrade }}</span>
+        <span class="info-value" *ngSwitchCase="'A'">Excellent academic performance (80–100 marks).</span>
+        <span class="info-value" *ngSwitchCase="'B'">Very good standing (65–79 marks).</span>
+        <span class="info-value" *ngSwitchCase="'C'">Satisfactory pass (40–64 marks).</span>
+        <span class="info-value" *ngSwitchDefault>Below passing threshold — re-examination recommended.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 26 · Traditional Structural Directives Demo
+  </footer>
+</div>

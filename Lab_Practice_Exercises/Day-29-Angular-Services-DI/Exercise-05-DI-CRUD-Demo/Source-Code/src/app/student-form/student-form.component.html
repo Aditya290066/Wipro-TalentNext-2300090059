@@ -1,0 +1,59 @@
+<section class="card form-card">
+  <div class="form-head">
+    <h2>{{ editingStudent ? 'Edit Student Record' : 'Add New Student' }}</h2>
+    <span class="muted">DI: <code>{{ studentService.instanceId }}</code></span>
+  </div>
+
+  @if (errorMessage) {
+    <div class="error-banner">{{ errorMessage }}</div>
+  }
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="grid-3">
+      <div class="form-group">
+        <label for="rollNo">Roll Number</label>
+        <input id="rollNo" name="rollNo" class="form-control" [(ngModel)]="rollNumber" placeholder="WTN-806" />
+      </div>
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" class="form-control" [(ngModel)]="name" placeholder="Ananya Iyer" />
+      </div>
+      <div class="form-group">
+        <label for="emailAddr">Email Address</label>
+        <input id="emailAddr" name="emailAddr" type="email" class="form-control" [(ngModel)]="email" placeholder="ananya&#64;college.edu" />
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="form-group">
+        <label for="dept">Department</label>
+        <select id="dept" name="dept" class="form-control" [(ngModel)]="department">
+          @for (dept of departments; track dept) {
+            <option [value]="dept">{{ dept }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="sem">Semester</label>
+        <select id="sem" name="sem" class="form-control" [(ngModel)]="semester">
+          @for (s of [1, 2, 3, 4, 5, 6, 7, 8]; track s) {
+            <option [ngValue]="s">Semester {{ s }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="marks">Marks (0–100)</label>
+        <input id="marks" name="marks" type="number" min="0" max="100" class="form-control" [(ngModel)]="marks" />
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary">
+        {{ editingStudent ? 'Save Changes' : 'Add Student' }}
+      </button>
+      @if (editingStudent) {
+        <button type="button" class="btn btn-outline" (click)="onCancel()">Cancel Edit</button>
+      }
+    </div>
+  </form>
+</section>

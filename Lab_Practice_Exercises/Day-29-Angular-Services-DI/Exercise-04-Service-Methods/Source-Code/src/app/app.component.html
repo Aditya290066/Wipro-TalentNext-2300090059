@@ -1,0 +1,105 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — Testing All 5 Service Methods</p>
+      </div>
+      <span class="header-badge">Day 29 &bull; Ex 04</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid-2">
+      <div class="card">
+        <h2>Add Student (<code>addStudent()</code>)</h2>
+        <div class="form-group">
+          <label for="sName">Full Name</label>
+          <input id="sName" class="form-control" [(ngModel)]="name" placeholder="e.g. Kavya Joshi" />
+        </div>
+        <div class="form-group">
+          <label for="sEmail">Email</label>
+          <input id="sEmail" class="form-control" [(ngModel)]="email" placeholder="e.g. kavya&#64;college.edu" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sDept">Department</label>
+            <select id="sDept" class="form-control" [(ngModel)]="department">
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="IT">IT</option>
+              <option value="CSIT">CSIT</option>
+              <option value="MECH">MECH</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sMarks">Marks (0–100)</label>
+            <input id="sMarks" type="number" min="0" max="100" class="form-control" [(ngModel)]="marks" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" (click)="runAddStudent()">Call addStudent()</button>
+      </div>
+
+      <div class="card">
+        <h2>Query &amp; Method Call Log</h2>
+        <div class="lookup-row">
+          <input type="number" min="1" class="form-control id-box" [(ngModel)]="lookupId" />
+          <button type="button" class="btn btn-outline" (click)="runGetById()">getStudentById()</button>
+          <button type="button" class="btn btn-outline" (click)="runGetStudents()">getStudents()</button>
+        </div>
+        <ul class="log-list">
+          @for (entry of actionLog; track entry) {
+            <li><code>{{ entry }}</code></li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Current Records ({{ students.length }})</h2>
+      @if (students.length === 0) {
+        <div class="empty-state">All records deleted. Use <strong>addStudent()</strong> above to insert one.</div>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Dept</th>
+                <th>Marks</th>
+                <th>Email</th>
+                <th>Service Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (student of students; track student.studentId) {
+                <tr>
+                  <td>{{ student.studentId }}</td>
+                  <td><strong>{{ student.name }}</strong></td>
+                  <td><span class="badge badge-info">{{ student.department }}</span></td>
+                  <td>{{ student.marks }}</td>
+                  <td>{{ student.email }}</td>
+                  <td>
+                    <div class="inline-actions">
+                      <button type="button" class="btn btn-outline" (click)="runBoostMarks(student)">
+                        update (+5)
+                      </button>
+                      <button type="button" class="btn btn-danger" (click)="runDeleteStudent(student.studentId)">
+                        delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 29 Exercise 04 &bull; Angular 19
+  </footer>
+</div>

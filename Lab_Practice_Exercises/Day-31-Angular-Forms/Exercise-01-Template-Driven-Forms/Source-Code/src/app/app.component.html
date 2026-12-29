@@ -1,0 +1,139 @@
+<div class="page">
+  <div class="header">
+    <span class="status-pill">Day 31 · Exercise 01 · Template-Driven Forms</span>
+    <h1>Student Registration Form</h1>
+    <p class="subtitle">
+      Built with <code>FormsModule</code>, <code>ngForm</code>, <code>ngModel</code>, and HTML validation attributes
+      (<code>required</code>, <code>minlength</code>, <code>email</code>, <code>pattern</code>, <code>min</code>, <code>max</code>).
+    </p>
+  </div>
+
+  <div *ngIf="successMessage" class="alert-success">{{ successMessage }}</div>
+
+  <div class="card">
+    <form #regForm="ngForm" (ngSubmit)="onSubmit(regForm)" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="td-name">Full Name *</label>
+          <input
+            id="td-name"
+            name="name"
+            type="text"
+            [(ngModel)]="student.name"
+            #nameCtrl="ngModel"
+            required
+            minlength="3"
+            maxlength="100"
+            placeholder="e.g. Aarav Sharma"
+          />
+          <div class="error" *ngIf="nameCtrl.invalid && (nameCtrl.touched || nameCtrl.dirty)">
+            <span *ngIf="nameCtrl.errors?.['required']">Full name is required.</span>
+            <span *ngIf="nameCtrl.errors?.['minlength']">Minimum 3 characters required.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="td-email">Email Address *</label>
+          <input
+            id="td-email"
+            name="email"
+            type="email"
+            [(ngModel)]="student.email"
+            #emailCtrl="ngModel"
+            required
+            email
+            placeholder="e.g. aarav&#64;campus.edu"
+          />
+          <div class="error" *ngIf="emailCtrl.invalid && (emailCtrl.touched || emailCtrl.dirty)">
+            <span *ngIf="emailCtrl.errors?.['required']">Email address is required.</span>
+            <span *ngIf="emailCtrl.errors?.['email']">Enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="td-phone">Phone (10 Digits) *</label>
+          <input
+            id="td-phone"
+            name="phone"
+            type="tel"
+            [(ngModel)]="student.phone"
+            #phoneCtrl="ngModel"
+            required
+            pattern="^[0-9]{10}$"
+            placeholder="e.g. 9876543210"
+          />
+          <div class="error" *ngIf="phoneCtrl.invalid && (phoneCtrl.touched || phoneCtrl.dirty)">
+            <span *ngIf="phoneCtrl.errors?.['required']">Phone number is required.</span>
+            <span *ngIf="phoneCtrl.errors?.['pattern']">Phone must be exactly 10 digits.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="td-dept">Department *</label>
+          <select
+            id="td-dept"
+            name="department"
+            [(ngModel)]="student.department"
+            #deptCtrl="ngModel"
+            required
+          >
+            <option value="">-- Select Department --</option>
+            <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+          </select>
+          <div class="error" *ngIf="deptCtrl.invalid && (deptCtrl.touched || deptCtrl.dirty)">
+            <span *ngIf="deptCtrl.errors?.['required']">Please select a department.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="td-marks">Marks (0–100) *</label>
+          <input
+            id="td-marks"
+            name="marks"
+            type="number"
+            [(ngModel)]="student.marks"
+            #marksCtrl="ngModel"
+            required
+            min="0"
+            max="100"
+            step="0.5"
+            placeholder="e.g. 88.5"
+          />
+          <div class="error" *ngIf="marksCtrl.invalid && (marksCtrl.touched || marksCtrl.dirty)">
+            <span *ngIf="marksCtrl.errors?.['required']">Marks are required.</span>
+            <span *ngIf="marksCtrl.errors?.['min']">Marks cannot be less than 0.</span>
+            <span *ngIf="marksCtrl.errors?.['max']">Marks cannot exceed 100.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" (click)="onReset(regForm)">Reset</button>
+        <button type="submit" class="btn btn-primary" [disabled]="regForm.invalid">Register Student</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top: 0; font-size: 1.1rem;">Submitted Entries ({{ submissions.length }})</h2>
+    <p *ngIf="submissions.length === 0" class="subtitle" style="margin-bottom: 0;">
+      Submit a valid registration above to see it recorded. For MySQL persistence, see Exercise 05.
+    </p>
+    <table *ngIf="submissions.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Phone</th><th>Department</th><th>Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of submissions">
+          <td><strong>{{ item.name }}</strong></td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.phone }}</td>
+          <td>{{ item.department }}</td>
+          <td>{{ item.marks }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+.timer-box {
+  background: #f0fdf4;
+  border: 2px dashed #16a34a;
+  border-radius: 10px;
+  padding: 1.25rem 1.35rem;
+  margin-top: 1rem;
+}
+
+.timer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tag-child {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.3rem;
+}
+
+.timer-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin: 0.9rem 0;
+}
+
+.timer-number {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}

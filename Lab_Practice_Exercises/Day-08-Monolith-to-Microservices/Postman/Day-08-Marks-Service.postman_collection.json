@@ -1,0 +1,33 @@
+{
+  "info": {
+    "name": "Day 08 - Marks Service (8083)",
+    "description": "Independent CRUD collection for marks-service on port 8083 backed by wipro_day08_marks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8083", "type": "string" }],
+  "item": [
+    { "name": "Get All Marks", "request": { "method": "GET", "url": "{{baseUrl}}/api/marks" } },
+    { "name": "Get Marks by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/1" } },
+    { "name": "Get Marks by Student ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/student/1" } },
+    { "name": "Get Marks by Course ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/course/1" } },
+    {
+      "name": "Create Marks",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentId\": 2,\n  \"courseId\": 3,\n  \"score\": 91,\n  \"examType\": \"FINAL\"\n}" },
+        "url": "{{baseUrl}}/api/marks"
+      }
+    },
+    {
+      "name": "Update Marks",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentId\": 2,\n  \"courseId\": 3,\n  \"score\": 76,\n  \"examType\": \"FINAL\"\n}" },
+        "url": "{{baseUrl}}/api/marks/5"
+      }
+    },
+    { "name": "Delete Marks", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/marks/5" } }
+  ]
+}

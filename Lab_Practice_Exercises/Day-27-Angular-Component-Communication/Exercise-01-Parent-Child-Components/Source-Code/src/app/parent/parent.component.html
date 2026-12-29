@@ -1,0 +1,26 @@
+<section class="parent-box">
+  <div class="box-header">
+    <span class="tag tag-parent">Parent Component</span>
+    <code class="selector-code">{{ selectorName }}</code>
+  </div>
+
+  <h2>{{ portalHeading }}</h2>
+  <p class="muted">
+    <strong>ParentComponent</strong> imports <code>ChildComponent</code> in its standalone
+    <code>imports</code> array and places <code>&lt;app-child&gt;</code> inside its template.
+  </p>
+
+  <div class="btn-row">
+    <button type="button" class="btn btn-outline" (click)="toggleChild()">
+      {{ showChild ? 'Hide Child Component' : 'Show Child Component' }}
+    </button>
+  </div>
+
+  @if (showChild) {
+    <app-child></app-child>
+  } @else {
+    <div class="empty-state">
+      Child component is currently hidden. Click <strong>Show Child Component</strong> to render it again.
+    </div>
+  }
+</section>

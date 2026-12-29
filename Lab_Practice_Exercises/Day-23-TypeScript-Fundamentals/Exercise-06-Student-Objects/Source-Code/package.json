@@ -1,0 +1,14 @@
+{
+  "name": "day23-ex06-student-objects",
+  "version": "1.0.0",
+  "description": "Day 23 Exercise 06 - Array of Student objects with filtering and analytics",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/student-objects.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.7.2"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "day21-ex04-nodejs-http-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Basic Node.js HTTP server using the built-in http module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

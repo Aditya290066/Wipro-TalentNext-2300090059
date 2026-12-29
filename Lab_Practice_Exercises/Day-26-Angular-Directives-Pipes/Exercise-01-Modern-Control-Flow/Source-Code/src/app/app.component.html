@@ -1,0 +1,97 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 26 · Exercise 01 — Modern Angular 19 Control Flow (&#64;if / &#64;for / &#64;switch)</p>
+      </div>
+      <span class="header-badge">Built-in Control Flow</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <h2>Student Results (&#64;if &amp; &#64;for with track)</h2>
+        <button class="btn btn-outline" (click)="toggleList()">
+          {{ showList ? 'Hide Student Table' : 'Show Student Table' }}
+        </button>
+      </div>
+
+      @if (showList) {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Dept</th>
+                <th>Marks</th>
+                <th>Result (&#64;if / &#64;else if / &#64;else)</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (student of students; track student.id) {
+                <tr>
+                  <td>{{ student.id }}</td>
+                  <td>{{ student.name }}</td>
+                  <td>{{ student.department }}</td>
+                  <td>{{ student.marks }}</td>
+                  <td>
+                    @if (student.marks >= 75) {
+                      <span class="badge badge-distinction">Distinction</span>
+                    } @else if (student.marks >= 40) {
+                      <span class="badge badge-pass">Pass</span>
+                    } @else {
+                      <span class="badge badge-fail">Fail</span>
+                    }
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5">No students found.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">
+          Student table is hidden. Click <strong>Show Student Table</strong> to render it again.
+        </div>
+      }
+    </section>
+
+    <section class="card">
+      <h2>Role Permissions Viewer (&#64;switch / &#64;case / &#64;default)</h2>
+      <div class="btn-row" style="margin-bottom: 1rem;">
+        <button class="btn btn-outline" [class.active]="selectedRole === 'CR'" (click)="selectRole('CR')">Class Rep (CR)</button>
+        <button class="btn btn-outline" [class.active]="selectedRole === 'SCHOLAR'" (click)="selectRole('SCHOLAR')">Scholar</button>
+        <button class="btn btn-outline" [class.active]="selectedRole === 'MEMBER'" (click)="selectRole('MEMBER')">Member</button>
+        <button class="btn btn-outline" [class.active]="selectedRole === 'GUEST'" (click)="selectRole('GUEST')">Guest (default)</button>
+      </div>
+
+      <div class="info-box">
+        <span class="info-label">Selected Role: {{ selectedRole }}</span>
+        @switch (selectedRole) {
+          @case ('CR') {
+            <span class="info-value">Can coordinate lab submissions, attendance lists, and announcements.</span>
+          }
+          @case ('SCHOLAR') {
+            <span class="info-value">Eligible for merit scholarship renewal and research lab access.</span>
+          }
+          @case ('MEMBER') {
+            <span class="info-value">Standard access to courses, assignments, and exam schedules.</span>
+          }
+          @default {
+            <span class="info-value">Read-only overview access for visitors and prospective students.</span>
+          }
+        }
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 26 · Modern Control Flow Demo
+  </footer>
+</div>

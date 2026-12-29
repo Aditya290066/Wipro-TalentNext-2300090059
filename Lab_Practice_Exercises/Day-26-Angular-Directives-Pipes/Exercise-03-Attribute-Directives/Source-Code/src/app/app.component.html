@@ -1,0 +1,65 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 26 · Exercise 03 — Attribute Directives (<code>[ngClass]</code> &amp; <code>[ngStyle]</code>)</p>
+      </div>
+      <span class="header-badge">Attribute Directives</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <h2>Dynamic Row Highlighting &amp; Progress Bars</h2>
+        <button class="btn btn-outline" (click)="compactMode = !compactMode">
+          {{ compactMode ? 'Standard Padding' : 'Compact Table' }}
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table [ngClass]="{ 'compact-table': compactMode }">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Dept</th>
+              <th style="min-width: 190px;">Marks Progress (<code>[ngStyle]</code>)</th>
+              <th>Category (<code>[ngClass]</code>)</th>
+              <th>Adjust</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (student of students; track student.id) {
+              <tr [ngClass]="getRowClasses(student.marks)">
+                <td><strong>{{ student.name }}</strong><br /><span class="muted">ID #{{ student.id }}</span></td>
+                <td>{{ student.department }}</td>
+                <td>
+                  <div style="font-weight: 600;">{{ student.marks }}%</div>
+                  <div class="progress-track">
+                    <div class="progress-fill" [ngStyle]="getProgressStyle(student.marks)"></div>
+                  </div>
+                </td>
+                <td>
+                  <span [ngClass]="getBadgeClasses(student.marks)">
+                    {{ getCategory(student.marks) }}
+                  </span>
+                </td>
+                <td>
+                  <div style="display: flex; gap: 0.35rem;">
+                    <button class="btn btn-outline" (click)="boostStudent(student, -10)">-10</button>
+                    <button class="btn btn-primary" (click)="boostStudent(student, 10)">+10</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 26 · Attribute Directives Demo
+  </footer>
+</div>

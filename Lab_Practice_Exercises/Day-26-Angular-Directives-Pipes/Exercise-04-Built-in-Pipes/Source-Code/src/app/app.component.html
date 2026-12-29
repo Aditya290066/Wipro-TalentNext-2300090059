@@ -1,0 +1,78 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 26 · Exercise 04 — Angular Built-in Pipes</p>
+      </div>
+      <span class="header-badge">5 Built-in Pipes</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Formatted Student Records</h2>
+      <p class="muted">
+        Demonstrates <code>UpperCasePipe</code>, <code>LowerCasePipe</code>, <code>DatePipe</code>,
+        <code>CurrencyPipe</code>, and <code>DecimalPipe</code> imported directly into a standalone component.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name (<code>uppercase</code>)</th>
+              <th>Dept (<code>uppercase</code>)</th>
+              <th>Email (<code>lowercase</code>)</th>
+              <th>Admission Date (<code>date</code>)</th>
+              <th>Tuition Fee (<code>currency</code>)</th>
+              <th>Marks (<code>number</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (student of students; track student.id) {
+              <tr>
+                <td><strong>{{ student.name | uppercase }}</strong></td>
+                <td><span class="badge badge-info">{{ student.department | uppercase }}</span></td>
+                <td>{{ student.email | lowercase }}</td>
+                <td>{{ student.admissionDate | date: 'mediumDate' }}</td>
+                <td>{{ student.tuitionFee | currency: 'INR' : 'symbol' : '1.0-2' }}</td>
+                <td>{{ student.marks | number: '1.2-2' }}%</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pipe Transformation Reference</h2>
+      <div class="grid-3">
+        <div class="info-box">
+          <span class="info-label">UpperCasePipe</span>
+          <span class="info-value">'cse' → {{ 'cse' | uppercase }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">LowerCasePipe</span>
+          <span class="info-value">'AARAV&#64;EDU' → {{ 'AARAV@EDU' | lowercase }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">DatePipe</span>
+          <span class="info-value">{{ students[0].admissionDate | date: 'dd MMM yyyy' }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">CurrencyPipe</span>
+          <span class="info-value">{{ students[0].tuitionFee | currency: 'INR' : 'symbol' : '1.2-2' }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">DecimalPipe</span>
+          <span class="info-value">91.666 → {{ 91.666 | number: '1.2-2' }}</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 26 · Built-in Pipes Demo
+  </footer>
+</div>

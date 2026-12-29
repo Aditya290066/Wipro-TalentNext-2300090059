@@ -1,0 +1,22 @@
+<section class="parent-card">
+  <span class="tag-parent">ParentComponent (&lt;app-parent&gt;)</span>
+  <h2>Choose a Student to Pass Down via <code>&#64;Input()</code></h2>
+  <p class="muted">
+    Click any student button below. <strong>ParentComponent</strong> updates
+    <code>selectedStudent</code> and passes it into <code>&lt;app-child [student]="selectedStudent"&gt;</code>.
+  </p>
+
+  <div class="btn-row">
+    @for (student of students; track student.id) {
+      <button
+        type="button"
+        class="btn btn-outline"
+        [class.active]="selectedStudent.id === student.id"
+        (click)="selectStudent(student)">
+        {{ student.rollNumber }} — {{ student.name }}
+      </button>
+    }
+  </div>
+
+  <app-child [student]="selectedStudent" [batchLabel]="batchLabel"></app-child>
+</section>

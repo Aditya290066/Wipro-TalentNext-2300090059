@@ -1,0 +1,25 @@
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" routerLink="/home">
+      <span class="brand-mark">S</span>
+      <span>Student Portal · Day 30</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/students" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Students</a>
+      <a routerLink="/add-student" routerLinkActive="active">Add Student</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Angular 19 Routing + HttpClient + Spring Boot 3.4.5 + MySQL (<code>wipro_day30_student</code>)</span>
+    <span>API: <code>{{ apiUrl }}</code></span>
+  </div>
+</footer>

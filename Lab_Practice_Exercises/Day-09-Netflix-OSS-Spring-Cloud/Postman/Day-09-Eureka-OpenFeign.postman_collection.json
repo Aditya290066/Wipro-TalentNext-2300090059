@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "Day 09 - Eureka Discovery & OpenFeign",
+    "description": "Postman collection verifying Eureka Server (8761), Student Service (8081), Course Service (8082), Marks Service (8083), and inter-service OpenFeign calls.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "eurekaUrl", "value": "http://localhost:8761", "type": "string" },
+    { "key": "studentUrl", "value": "http://localhost:8081", "type": "string" },
+    { "key": "courseUrl", "value": "http://localhost:8082", "type": "string" },
+    { "key": "marksUrl", "value": "http://localhost:8083", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Eureka Discovery",
+      "item": [
+        { "name": "Eureka Dashboard (HTML)", "request": { "method": "GET", "url": "{{eurekaUrl}}/" } },
+        {
+          "name": "Registered Applications (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{eurekaUrl}}/eureka/apps"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Direct Microservice Endpoints",
+      "item": [
+        { "name": "Get All Students", "request": { "method": "GET", "url": "{{studentUrl}}/api/students" } },
+        { "name": "Get All Courses", "request": { "method": "GET", "url": "{{courseUrl}}/api/courses" } },
+        { "name": "Get All Marks", "request": { "method": "GET", "url": "{{marksUrl}}/api/marks" } },
+        { "name": "Get Marks by Student 1", "request": { "method": "GET", "url": "{{marksUrl}}/api/marks/student/1" } }
+      ]
+    },
+    {
+      "name": "OpenFeign Inter-Service Endpoints",
+      "item": [
+        { "name": "Student 1 Combined Details (Student + Courses + Marks)", "request": { "method": "GET", "url": "{{studentUrl}}/api/students/1/details" } },
+        { "name": "Marks 1 Enriched Details (Marks + Course Info)", "request": { "method": "GET", "url": "{{marksUrl}}/api/marks/student/1/details" } }
+      ]
+    }
+  ]
+}

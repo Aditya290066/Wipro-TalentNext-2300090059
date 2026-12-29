@@ -1,0 +1,14 @@
+{
+  "name": "day23-ex01-typescript-installation",
+  "version": "1.0.0",
+  "description": "Day 23 Exercise 01 - TypeScript installation verification",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/verify.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.7.2"
+  }
+}

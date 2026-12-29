@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Aarav Sharma",
+    "department": "Computer Science",
+    "email": "aarav.sharma@campus.edu",
+    "marks": 91
+  },
+  {
+    "id": 2,
+    "name": "Diya Patel",
+    "department": "Information Technology",
+    "email": "diya.patel@campus.edu",
+    "marks": 95
+  },
+  {
+    "id": 3,
+    "name": "Rohan Verma",
+    "department": "Electronics",
+    "email": "rohan.verma@campus.edu",
+    "marks": 83
+  }
+]

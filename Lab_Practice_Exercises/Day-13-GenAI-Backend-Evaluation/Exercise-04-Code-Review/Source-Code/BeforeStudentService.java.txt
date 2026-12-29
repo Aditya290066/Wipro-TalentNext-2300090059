@@ -1,0 +1,42 @@
+// ============================================================================
+// BEFORE: Poorly Written StudentService (Code Review Subject — NOT compiled)
+// Intentional defects catalogued in `code-review-checklist.md`
+// ============================================================================
+package com.wipro.day13.student.review.before;
+
+import com.wipro.day13.student.entity.Student;
+import com.wipro.day13.student.repository.StudentRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class StudentService {
+
+    @Autowired // Defect 1: Field injection hinders unit testing and hides dependencies.
+    StudentRepository repo;
+
+    public List<Student> getAll() {
+        return repo.findAll(); // Defect 2: Exposes JPA entity directly (tight API coupling).
+    }
+
+    public Student get(Long id) {
+        return repo.findById(id).get(); // Defect 3: Unsafe Optional.get() -> NoSuchElementException (HTTP 500).
+    }
+
+    public Student save(Student s) {
+        // Defect 4: Missing @Transactional boundary.
+        // Defect 5: No null/blank/email normalization or duplicate check.
+        // Defect 6: No structured logging for auditability.
+        try {
+            return repo.save(s);
+        } catch (Exception e) {
+            throw new RuntimeException("err"); // Defect 7: Swallows root cause & returns useless message.
+        }
+    }
+
+    public void delete(Long id) {
+        repo.deleteById(id); // Defect 8: Doesn't verify record exists (silent no-op on missing ID).
+    }
+}

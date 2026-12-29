@@ -1,0 +1,133 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Day 26 · Exercise 05 — Student List with Department Filter (Directives + Pipes + Control Flow)</p>
+      </div>
+      <span class="header-badge">Filtered List App</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Filter Students by Department</h2>
+
+      <div class="btn-row" style="margin-bottom: 1rem;">
+        @for (dept of departments; track dept) {
+          <button
+            class="btn btn-outline"
+            [class.active]="selectedDepartment === dept"
+            (click)="selectDepartment(dept)"
+          >
+            {{ dept }}
+          </button>
+        }
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="dept-select">Department Dropdown</label>
+          <select id="dept-select" class="form-control" [(ngModel)]="selectedDepartment">
+            @for (dept of departments; track dept) {
+              <option [value]="dept">{{ dept }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="search-input">Search by Name or Email</label>
+          <input
+            id="search-input"
+            type="text"
+            class="form-control"
+            placeholder="Type student name or email..."
+            [(ngModel)]="searchQuery"
+          />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 0.25rem;">
+        <div class="info-box">
+          <span class="info-label">Selected Department</span>
+          <span class="info-value">{{ selectedDepartment }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">Matching Students</span>
+          <span class="info-value">{{ filteredStudents.length }} of {{ students.length }}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">Average Marks</span>
+          <span class="info-value">{{ averageMarks | number: '1.2-2' }}%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <h2>Enrolled Students</h2>
+        @if (selectedDepartment !== 'All' || searchQuery) {
+          <button class="btn btn-outline" (click)="resetFilters()">Reset Filters</button>
+        }
+      </div>
+
+      @if (filteredStudents.length > 0) {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Dept</th>
+                <th>Admission</th>
+                <th>Tuition Fee</th>
+                <th style="min-width: 150px;">Marks</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (student of filteredStudents; track student.id) {
+                <tr [ngClass]="getRowClass(student.marks)">
+                  <td>
+                    <strong>{{ student.name | uppercase }}</strong><br />
+                    <span class="muted">{{ student.email | lowercase }}</span>
+                  </td>
+                  <td><span class="badge badge-info">{{ student.department }}</span></td>
+                  <td>{{ student.admissionDate | date: 'dd MMM yyyy' }}</td>
+                  <td>{{ student.tuitionFee | currency: 'INR' : 'symbol' : '1.0-0' }}</td>
+                  <td>
+                    <strong>{{ student.marks | number: '1.1-1' }}%</strong>
+                    <div class="progress-track">
+                      <div
+                        class="progress-fill"
+                        [ngStyle]="{ width: student.marks + '%', 'background-color': getBarColor(student.marks) }"
+                      ></div>
+                    </div>
+                  </td>
+                  <td>
+                    @if (student.marks >= 75) {
+                      <span class="badge badge-distinction">Distinction</span>
+                    } @else if (student.marks >= 40) {
+                      <span class="badge badge-pass">Pass</span>
+                    } @else {
+                      <span class="badge badge-fail">Fail</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <h3>No matching students found</h3>
+          <p>No student matches department <strong>{{ selectedDepartment }}</strong> and search "<strong>{{ searchQuery }}</strong>".</p>
+          <button class="btn btn-primary" style="margin-top: 0.75rem;" (click)="resetFilters()">Clear Filters</button>
+        </div>
+      }
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 · Day 26 · Student List Filter App
+  </footer>
+</div>

@@ -1,0 +1,226 @@
+{
+  "info": {
+    "name": "Day 04 - Exception Handling & REST Validation",
+    "description": "Positive and negative API tests for Student CRUD, Custom Exceptions (404, 409, 400), GlobalExceptionHandler ErrorResponse, and Jakarta Bean Validation (@Valid). Default port 8080 (override baseUrl variable to http://localhost:8101 when running alongside Jenkins).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "studentId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 - Valid Create Student (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "if (json.id) pm.collectionVariables.set('studentId', String(json.id));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Kavya Menon\",\n  \"email\": \"kavya.menon@wipro.edu\",\n  \"department\": \"Computer Science\",\n  \"marks\": 91\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "02 - Get All Students (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students" }
+    },
+    {
+      "name": "03 - Get Student By ID (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students/{{studentId}}" }
+    },
+    {
+      "name": "04 - Update Student (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Kavya Menon\",\n  \"email\": \"kavya.menon@wipro.edu\",\n  \"department\": \"AI & Data Science\",\n  \"marks\": 96\n}"
+        },
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "05 - NEGATIVE: Student Not Found (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+              "pm.test('Has ErrorResponse fields', () => { const j = pm.response.json(); pm.expect(j.status).to.eql(404); pm.expect(j.message).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students/99999" }
+    },
+    {
+      "name": "06 - NEGATIVE: Duplicate Student Email (409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('Status is 409 Conflict', () => pm.response.to.have.status(409));"] }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Duplicate Kavya\",\n  \"email\": \"kavya.menon@wipro.edu\",\n  \"department\": \"Computer Science\",\n  \"marks\": 80\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "07 - NEGATIVE: Empty Name & Department (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+              "pm.test('Has validationErrors', () => pm.expect(pm.response.json().validationErrors).to.have.property('studentName'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"\",\n  \"email\": \"valid.user@wipro.edu\",\n  \"department\": \"\",\n  \"marks\": 80\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "08 - NEGATIVE: Invalid Email Format (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+              "pm.test('Email error returned', () => pm.expect(pm.response.json().validationErrors).to.have.property('email'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Test Student\",\n  \"email\": \"not-a-valid-email\",\n  \"department\": \"IT\",\n  \"marks\": 75\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "09 - NEGATIVE: Marks Less Than 0 (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+              "pm.test('Marks error returned', () => pm.expect(pm.response.json().validationErrors).to.have.property('marks'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Low Marks\",\n  \"email\": \"low.marks@wipro.edu\",\n  \"department\": \"ECE\",\n  \"marks\": -10\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "10 - NEGATIVE: Marks Greater Than 100 (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+              "pm.test('Marks error returned', () => pm.expect(pm.response.json().validationErrors).to.have.property('marks'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"High Marks\",\n  \"email\": \"high.marks@wipro.edu\",\n  \"department\": \"ECE\",\n  \"marks\": 150\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "11 - NEGATIVE: Service InvalidMarksException via PATCH (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('Status is 400', () => pm.response.to.have.status(400));"] }
+        }
+      ],
+      "request": { "method": "PATCH", "url": "{{baseUrl}}/api/students/{{studentId}}/marks?marks=125" }
+    },
+    {
+      "name": "12 - Delete Student (204 No Content)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('Status is 204', () => pm.response.to.have.status(204));"] }
+        }
+      ],
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/{{studentId}}" }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>{{ title }}</h1>
+        <p>Student Management System — Emitting Events Upward with EventEmitter</p>
+      </div>
+      <span class="header-badge">Day 27 &bull; Ex 03</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <app-parent></app-parent>
+    </section>
+
+    <section class="card">
+      <h2>How <code>&#64;Output()</code> Works</h2>
+      <p class="muted">
+        <code>ChildComponent</code> defines <code>&#64;Output() studentSelected = new EventEmitter&lt;Student&gt;()</code>.
+        When the user clicks a row button, the child emits the selected student object.
+        <code>ParentComponent</code> listens using event binding <code>(studentSelected)="onStudentSelected($event)"</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Wipro TalentNext Phase 2 &bull; Day 27 Exercise 03 &bull; Angular 19
+  </footer>
+</div>

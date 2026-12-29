@@ -1,0 +1,49 @@
+<section class="card comp-a">
+  <div class="top-row">
+    <div>
+      <span class="tag tag-a">Component A — StudentComponent (Constructor DI)</span>
+      <h2>Student Roster</h2>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="addSample()">
+      + Add Sample Student
+    </button>
+  </div>
+  <p class="muted">
+    Injected Instance ID: <code>{{ studentService.instanceId }}</code>
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Dept</th>
+          <th>Marks</th>
+          <th>Status</th>
+          <th>Toggle</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students; track student.studentId) {
+          <tr>
+            <td><strong>{{ student.rollNumber }}</strong></td>
+            <td>{{ student.name }}</td>
+            <td><span class="badge badge-info">{{ student.department }}</span></td>
+            <td>{{ student.marks }}</td>
+            <td>
+              <span class="badge" [class.badge-pass]="student.active" [class.badge-warning]="!student.active">
+                {{ student.active ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td>
+              <button type="button" class="btn btn-outline" (click)="toggleStatus(student.studentId)">
+                {{ student.active ? 'Deactivate' : 'Activate' }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

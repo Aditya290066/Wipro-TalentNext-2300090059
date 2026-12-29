@@ -1,0 +1,47 @@
+package com.wipro.talentnext.day03.onetoone;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class OneToOneTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void shouldCreateAndRetrieveStudentWithAddress() throws Exception {
+        String body = """
+                {
+                  "studentName": "Aarav Sharma",
+                  "email": "aarav.o2o@university.edu",
+                  "address": {
+                    "street": "42 MG Road",
+                    "city": "Bengaluru",
+                    "state": "Karnataka",
+                    "pincode": "560001"
+                  }
+                }
+                """;
+        mockMvc.perform(post("/students")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.studentId").exists())
+                .andExpect(jsonPath("$.address.addressId").exists())
+                .andExpect(jsonPath("$.address.city").value("Bengaluru"));
+
+        mockMvc.perform(get("/students"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].address.pincode").value("560001"));
+    }
+}

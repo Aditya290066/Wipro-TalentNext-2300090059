@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Day 22 - React + Spring Boot Student API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CRUD, search, and validation endpoints for Day 22 Student Management System."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/students"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET All Students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "GET Student By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/1"
+      }
+    },
+    {
+      "name": "GET Search Students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/search?keyword=aarav"
+      }
+    },
+    {
+      "name": "POST Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Priya Menon\",\n  \"department\": \"Data Science\",\n  \"email\": \"priya.menon@campus.edu\",\n  \"marks\": 92.5\n}"
+        },
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "PUT Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Priya Menon\",\n  \"department\": \"Computer Science\",\n  \"email\": \"priya.menon@campus.edu\",\n  \"marks\": 95.0\n}"
+        },
+        "url": "{{baseUrl}}/6"
+      }
+    },
+    {
+      "name": "DELETE Student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/6"
+      }
+    }
+  ]
+}

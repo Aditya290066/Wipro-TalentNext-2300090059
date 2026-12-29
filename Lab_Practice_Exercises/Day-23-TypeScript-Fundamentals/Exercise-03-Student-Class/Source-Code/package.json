@@ -1,0 +1,14 @@
+{
+  "name": "day23-ex03-student-class",
+  "version": "1.0.0",
+  "description": "Day 23 Exercise 03 - Student class with methods",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/student.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.7.2"
+  }
+}

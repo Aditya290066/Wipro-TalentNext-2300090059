@@ -1,0 +1,118 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.topbar {
+  background: #1976d2;
+  color: #ffffff;
+  gap: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.menu-toggle { color: #ffffff !important; font-weight: 600; }
+.toolbar-title { font-size: 1.1rem; font-weight: 600; }
+.spacer { flex: 1 1 auto; }
+.add-top-btn { background: #ffffff !important; color: #1976d2 !important; font-weight: 600; }
+
+.sidenav-container { flex: 1; background: #f4f6fa; }
+
+.sidenav {
+  width: 230px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidenav-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  padding: 0 0.75rem 0.5rem;
+}
+
+.nav-btn {
+  width: 100%;
+  justify-content: flex-start !important;
+  margin-bottom: 0.25rem;
+  color: #334155 !important;
+  font-weight: 500;
+  border-radius: 6px !important;
+}
+
+.nav-btn.active {
+  background: #e8f0fe !important;
+  color: #1967d2 !important;
+  font-weight: 600;
+}
+
+.sidenav-meta {
+  margin-top: 2rem;
+  padding: 0.85rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.content { padding: 1.25rem; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1976d2;
+  margin: 0.25rem 0;
+}
+
+.success-text { color: #137333; }
+.stat-caption { font-size: 12px; color: #64748b; }
+
+.table-card, .about-card {
+  padding: 1.25rem;
+  background: #ffffff;
+}
+
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-title { margin: 0; font-size: 1.2rem; }
+.section-subtitle { margin: 0.2rem 0 0; font-size: 0.85rem; color: #64748b; }
+
+.search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-field { width: 270px; }
+
+.table-scroll { overflow-x: auto; }
+.students-table { width: 100%; }
+.actions-cell { display: flex; gap: 0.45rem; white-space: nowrap; }
+.empty-cell { text-align: center; padding: 1.5rem; color: #64748b; }

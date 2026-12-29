@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Day 31 - Angular Forms Student API",
+    "description": "Endpoints for Day 31 Student Registration backend (wipro_day31_student). Override baseUrl if running on port 8152.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "studentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Get All Registered Students",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/students" }
+    },
+    {
+      "name": "Register Student (Template-Driven Payload)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Neha Kapoor\",\n  \"email\": \"neha.kapoor@campus.edu\",\n  \"phone\": \"9845012345\",\n  \"department\": \"Computer Science\",\n  \"marks\": 86.5,\n  \"formType\": \"template-driven\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Register Student (Reactive Payload)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Arjun Desai\",\n  \"email\": \"arjun.desai@campus.edu\",\n  \"phone\": \"9845098765\",\n  \"department\": \"Data Science\",\n  \"marks\": 92.0,\n  \"formType\": \"reactive\"\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Test Validation Error (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A\",\n  \"email\": \"not-an-email\",\n  \"phone\": \"12345\",\n  \"department\": \"\",\n  \"marks\": 120\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/students/{{studentId}}" }
+    }
+  ]
+}
