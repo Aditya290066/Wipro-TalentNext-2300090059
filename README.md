@@ -2,17 +2,7 @@
 
 Individual academic practical submission for **Wipro TalentNext Phase 2**, containing **32 independent day-wise lab modules** under `Lab_Practice_Exercises/` and the **DreamIT University Placement Management System** capstone project under `Capstone_Project/DreamIt/`.
 
-## Student Information
 
-| Field | Details |
-| --- | --- |
-| **Student Name** | `Aditya` |
-| **Student ID / Roll Number** | `2300090059` |
-| **University / College** | `Kl University` |
-| **Track** | Java Full Stack Development (Spring Boot, Microservices, React, Node.js, TypeScript, Angular) |
-| **Submission Deadline** | 30 December 2026 |
-
----
 
 ## Technology Stack
 
