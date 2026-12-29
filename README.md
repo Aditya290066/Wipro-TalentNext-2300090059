@@ -6,9 +6,9 @@ Individual academic practical submission for **Wipro TalentNext Phase 2**, conta
 
 | Field | Details |
 | --- | --- |
-| **Student Name** | `[Enter Student Name]` |
-| **Student ID / Roll Number** | `[Enter Student ID]` |
-| **University / College** | `[Enter University Name]` |
+| **Student Name** | `Aditya` |
+| **Student ID / Roll Number** | `2300090059` |
+| **University / College** | `Kl University` |
 | **Track** | Java Full Stack Development (Spring Boot, Microservices, React, Node.js, TypeScript, Angular) |
 | **Submission Deadline** | 30 December 2026 |
 
